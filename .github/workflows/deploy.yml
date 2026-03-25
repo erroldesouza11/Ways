@@ -1,23 +1,24 @@
 name: Deploy Theme to InfinityFree
 
 on:
-  push:
-    branches:
-      - main  # Trigger on every push to main
+  push:
+    branches:
+      - main
 
 jobs:
-  web-deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
-    steps:
-    - name: Get latest code
-      uses: actions/checkout@v3
+  web-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v3
 
-    - name: Sync files via FTP
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-      with:
-        server: ftpupload.net
-        username: if0_41456163
-        password: xZclzka3Grr
-        port: 21
-        server-dir: htdocs/wp-content/themes/ways/
+      - name: Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ftpupload.net
+          username: if0_41456163
+          password: xZclzka3Grr
+          port: 21
+          local-dir: ./
+          server-dir: htdocs/wp-content/themes/ways/
