@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructors Slider — Clean Design</title>
+    <style>
+        :root {
+            --color-text-dark: #2d2d2d;
+            --color-text-gray: #868686;
+            --color-orange-accent: #eb7800;
+            --color-grey-light: #e0e0e0;
+            --color-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', system-ui, sans-serif; background: #fff; }
+
+        /* ── Block: white bg, padded container ─────────────────────────────── */
+        .instructors-slider {
+            width: 100%;
+            background: var(--color-white);
+            padding: 64px 90px;
+        }
+
+        .instructors-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: flex;
+            gap: 64px;
+            align-items: center;
+        }
+
+        /* ── Left: contained image with 4:3 aspect ratio ───────────────────── */
+        .instructors-image-panel {
+            width: 55%;
+            flex-shrink: 0;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #e0e0e0;
+        }
+
+        .instructor-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .instructor-image.active { opacity: 1; }
+
+        .instructor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .instructor-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* ── Right: content, white bg ──────────────────────────────────────── */
+        .instructors-content-panel {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .instructors-header { margin-bottom: 32px; }
+
+        .instructors-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-orange-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .instructors-title {
+            font-family: 'ABC Maxi Sharp', 'Inter', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            line-height: 1.1;
+            letter-spacing: -0.54px;
+        }
+
+        /* ── Slide content ─────────────────────────────────────────────────── */
+        .instructor-content-container { margin-bottom: 32px; }
+
+        .instructor-content { display: none; }
+        .instructor-content.active { display: block; }
+
+        .instructor-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .instructor-specialty {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .instructor-description {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-text-gray);
+            line-height: 1.4;
+        }
+
+        /* ── Nav: circle bordered buttons ──────────────────────────────────── */
+        .instructors-nav { display: flex; gap: 12px; align-items: center; }
+
+        .instructor-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--color-grey-light);
+            background: var(--color-white);
+            color: var(--color-text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .instructor-nav-btn:hover {
+            border-color: var(--color-orange-accent);
+            color: var(--color-orange-accent);
+        }
+
+        .instructor-nav-btn:focus-visible {
+            outline: 2px solid var(--color-orange-accent);
+            outline-offset: 2px;
+        }
+
+        /* ── Responsive ────────────────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .instructors-inner { flex-direction: column; gap: 40px; }
+            .instructors-image-panel { width: 100%; aspect-ratio: 16/9; }
+            .instructors-content-panel { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .instructors-slider { padding: 48px 24px; }
+            .instructors-title { font-size: 28px; }
+        }
+
+        @media (max-width: 480px) {
+            .instructors-slider { padding: 32px 20px; }
+            .instructors-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+<section class="instructors-slider" data-instructors-slider>
+    <div class="instructors-inner">
+
+        <div class="instructors-image-panel">
+            <div class="instructor-image active" data-slide-index="0">
+                <div class="instructor-image-placeholder">Ola — Instructor Image</div>
+            </div>
+            <div class="instructor-image" data-slide-index="1">
+                <div class="instructor-image-placeholder">Anna — Instructor Image</div>
+            </div>
+            <div class="instructor-image" data-slide-index="2">
+                <div class="instructor-image-placeholder">Erik — Instructor Image</div>
+            </div>
+        </div>
+
+        <div class="instructors-content-panel">
+            <div class="instructors-header">
+                <p class="instructors-label">VÅRE INSTRUKTØRER</p>
+                <h2 class="instructors-title">Møt menneskene bak rattet</h2>
+            </div>
+
+            <div class="instructor-content-container">
+                <div class="instructor-content active" data-slide-index="0">
+                    <p class="instructor-name">Ola</p>
+                    <p class="instructor-specialty">Spesialist på manual- og sikkerhetskurs</p>
+                    <p class="instructor-description">Med over 10 års erfaring er Ola kjent for sin rolige, strukturerte undervisningsstil – perfekt for elever som takler manuell kjøring eller avansert sikkerhetsopplæring.</p>
+                </div>
+                <div class="instructor-content" data-slide-index="1">
+                    <p class="instructor-name">Anna</p>
+                    <p class="instructor-specialty">Ekspert på automatgir og nye sjåfører</p>
+                    <p class="instructor-description">Anna har hjulpet over 500 elever med å få førerkortet. Hun er spesielt dyktig til å jobbe med nervøse elever og skaper et trygt læringsmiljø.</p>
+                </div>
+                <div class="instructor-content" data-slide-index="2">
+                    <p class="instructor-name">Erik</p>
+                    <p class="instructor-specialty">Trafikksikkerhet og defensiv kjøring</p>
+                    <p class="instructor-description">Med bakgrunn fra politiet bringer Erik unik innsikt i trafikksikkerhet. Han fokuserer på å bygge selvtillit og gode kjørevaner.</p>
+                </div>
+            </div>
+
+            <div class="instructors-nav">
+                <button class="instructor-nav-btn instructor-nav-prev" aria-label="Forrige instruktør" type="button">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="instructor-nav-btn instructor-nav-next" aria-label="Neste instruktør" type="button">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    (function() {
+        const block = document.querySelector('[data-instructors-slider]');
+        if (!block) return;
+        const images = block.querySelectorAll('.instructor-image');
+        const contents = block.querySelectorAll('.instructor-content');
+        const prev = block.querySelector('.instructor-nav-prev');
+        const next = block.querySelector('.instructor-nav-next');
+        let cur = 0;
+
+        function show(i) {
+            images.forEach((el, idx) => el.classList.toggle('active', idx === i));
+            contents.forEach((el, idx) => el.classList.toggle('active', idx === i));
+        }
+
+        prev.addEventListener('click', () => { cur = (cur - 1 + images.length) % images.length; show(cur); });
+        next.addEventListener('click', () => { cur = (cur + 1) % images.length; show(cur); });
+        show(0);
+    })();
+</script>
+</body>
+</html>

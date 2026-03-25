@@ -1,0 +1,261 @@
+/**
+ * style.scss — course-packs
+ * Box shadows with specific Figma colors; featured border. Cannot use Tailwind.
+ */
+
+.wp-block-agent-theme-course-packs {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    .cp-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header ───────────────────────────────────────────────────────
+
+    .cp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .cp-header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .cp-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .cp-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .cp-header-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        max-width: 420px;
+        margin: 0;
+    }
+
+    // ── Cards grid ───────────────────────────────────────────────────────────
+
+    .cp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    // ── Card ─────────────────────────────────────────────────────────────────
+
+    .cp-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 8px;
+        overflow: hidden;
+        // box-shadow with transparent black — not a theme token
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        background: var(--wp--preset--color--white);
+    }
+
+    // Featured card — orange shadow from Figma
+    .cp-card--featured {
+        box-shadow: 0 12px 24px rgba(235, 120, 0, 0.2);
+        border: 2px solid var(--wp--preset--color--orange-accent);
+    }
+
+    // ── Card header ──────────────────────────────────────────────────────────
+
+    .cp-card-header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 32px 32px 24px;
+        background: var(--wp--preset--color--white);
+    }
+
+    .cp-card--featured .cp-card-header {
+        background: var(--wp--preset--color--orange-accent);
+    }
+
+    .cp-badge {
+        display: inline-block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        // Regular badge: beige bg, dark gray text
+        background: var(--wp--preset--color--beige-light);
+        color: var(--wp--preset--color--text-gray);
+        align-self: flex-start;
+    }
+
+    .cp-card--featured .cp-badge {
+        // Featured badge: semi-transparent white on orange
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--wp--preset--color--white);
+    }
+
+    .cp-card-name {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .cp-card--featured .cp-card-name {
+        color: var(--wp--preset--color--white);
+    }
+
+    .cp-card-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    .cp-card--featured .cp-card-desc {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    // ── Price row ────────────────────────────────────────────────────────────
+
+    .cp-price {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        padding: 24px 32px;
+        background: var(--wp--preset--color--white);
+    }
+
+    .cp-price-from {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        color: var(--wp--preset--color--text-gray);
+        padding-bottom: 4px;
+    }
+
+    .cp-price-amount {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--wp--preset--color--text-dark);
+    }
+
+    .cp-price-currency {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--wp--preset--color--text-gray);
+        padding-bottom: 4px;
+    }
+
+    // ── Card body ────────────────────────────────────────────────────────────
+
+    .cp-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px 32px 32px;
+        background: var(--wp--preset--color--white);
+        border-top: 1px solid var(--wp--preset--color--grey-light);
+        flex: 1;
+    }
+
+    .cp-includes-label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .cp-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--wp--preset--color--orange-accent);
+        }
+
+        span {
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 0.875rem;
+            line-height: 1.4;
+            color: var(--wp--preset--color--text-gray);
+        }
+    }
+
+    // ── CTA button ───────────────────────────────────────────────────────────
+
+    .cp-cta {
+        display: block;
+        text-align: center;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        padding: 10px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 8px;
+        transition: opacity 0.2s ease;
+
+        &:hover { opacity: 0.85; }
+    }
+
+    .cp-cta--outline {
+        background: transparent;
+        color: var(--wp--preset--color--text-dark);
+        border: 1px solid var(--wp--preset--color--text-dark);
+    }
+
+    .cp-cta--orange {
+        background: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white);
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .cp-inner { padding: 64px 24px; }
+        .cp-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        .cp-grid { grid-template-columns: 1fr; max-width: 520px; }
+    }
+
+    @media (max-width: 768px) {
+        .cp-inner { padding: 48px 16px; }
+    }
+}

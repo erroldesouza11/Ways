@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/news-newsletter",
+  "version": "1.0.0",
+  "title": "News – Newsletter",
+  "category": "ytf",
+  "icon": "email",
+  "description": "Email newsletter sign-up with two-column layout on beige background.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Hold deg oppdatert"
+    },
+    "description": {
+      "type": "string",
+      "default": "Få kjøretips, kurskunngjøringer og spesialtilbud rett i innboksen. Ingen spam – bare nyttig innhold."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Abonner"
+    },
+    "privacyNote": {
+      "type": "string",
+      "default": "Ved å abonnere godtar du vår personvernpolicy. Avslutt abonnementet når som helst."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "din@epost.no"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

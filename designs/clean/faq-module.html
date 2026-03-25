@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ Module — Clean Design</title>
+  <style>
+    /* Figma node 1:977 — outer frame: 1440×678px */
+    /* Layout: horizontal, padding 104px top/bottom, 90px left/right, gap 97px */
+    /* Left col: 533px wide, right col image: 630×470px */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+    }
+
+    .faq-section {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      padding: 104px 90px;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end; /* counterAxisAlignItems: MAX */
+      gap: 97px;
+      overflow: hidden;
+    }
+
+    /* Decorative watermark — Ways-W-Orange, 374×374px, 20% opacity, bottom-right, absolute */
+    .faq-watermark {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 374px;
+      height: 374px;
+      opacity: 0.2;
+      pointer-events: none;
+      background: url('/assets/images/ways-w-orange.png') center/contain no-repeat;
+    }
+
+    /* Left column — 533px wide, vertical layout, gap 56px */
+    .faq-left {
+      width: 533px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Heading — ABC Maxi Sharp Bold 36px, letter-spacing -0.54px, #2D2D2D */
+    .faq-heading {
+      font-family: 'ABC Maxi Sharp', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 110%; /* 39.6px */
+      letter-spacing: -0.54px;
+      color: #2D2D2D;
+    }
+
+    /* FAQ accordion list */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+
+    /* Each FAQ item — bottom border separator */
+    .faq-item {
+      border-bottom: 1px solid #E5E5E5;
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid #E5E5E5;
+    }
+
+    /* Question row — space-between, height 32px row + padding */
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 16px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    /* Question text — Poppins Regular 400, 16px, #222222 */
+    .faq-question-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%; /* 22.4px */
+      color: #222222;
+      flex: 1;
+    }
+
+    /* Chevron icon — 32×32px, rotated 180° when open */
+    .faq-chevron {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      color: #222222;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Answer — Poppins Regular 400, 16px, #868686 */
+    .faq-answer {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease, padding-bottom 0.3s ease;
+    }
+
+    .faq-item.is-open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 16px;
+    }
+
+    .faq-answer-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      color: #868686;
+    }
+
+    /* CTA button — #222222 bg, white text, border-radius 4px, padding 8px 20px, height 44px */
+    .faq-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #222222;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      text-decoration: none;
+      border-radius: 4px;
+      padding: 8px 20px;
+      height: 44px;
+      white-space: nowrap;
+    }
+
+    /* Right column — image 630×470px */
+    .faq-right {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .faq-image {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .faq-section {
+        flex-direction: column;
+        padding: 64px 40px;
+        gap: 48px;
+      }
+      .faq-left {
+        width: 100%;
+      }
+      .faq-image {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .faq-section {
+        padding: 48px 24px;
+        gap: 40px;
+      }
+      .faq-heading {
+        font-size: 28px;
+      }
+      .faq-image {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="faq-section" data-faq-module>
+
+  <!-- Decorative watermark -->
+  <div class="faq-watermark" aria-hidden="true"></div>
+
+  <!-- Left column -->
+  <div class="faq-left">
+
+    <h2 class="faq-heading">Ofte stilte spørsmål</h2>
+
+    <ul class="faq-list">
+
+      <!-- Item 1 — open by default -->
+      <li class="faq-item is-open" data-faq-item>
+        <button class="faq-question" data-faq-toggle aria-expanded="true" aria-controls="faq-answer-1">
+          <span class="faq-question-text">Hva skjer i min første kjøretime?</span>
+          <span class="faq-chevron" aria-hidden="true">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+              <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-1" aria-hidden="false">
+          <p class="faq-answer-text">Vi starter med en trinn-for-trinn guide til en av de viktigste – og mest spennende – delene av sjåføropplæringen din... trafikkregler.</p>
+        </div>
+      </li>
+
+      <!-- Item 2 -->
+      <li class="faq-item" data-faq-item>
+        <button class="faq-question" data-faq-toggle aria-expanded="false" aria-controls="faq-answer-2">
+          <span class="faq-question-text">Hvor lenge varer en typisk kjøretime?</span>
+          <span class="faq-chevron" aria-hidden="true">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+              <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-2" aria-hidden="true">
+          <p class="faq-answer-text">En standard kjøretime varer i 45 minutter. Dette gir deg nok tid til å lære og øve på nye ferdigheter uten å bli overveldet.</p>
+        </div>
+      </li>
+
+      <!-- Item 3 -->
+      <li class="faq-item" data-faq-item>
+        <button class="faq-question" data-faq-toggle aria-expanded="false" aria-controls="faq-answer-3">
+          <span class="faq-question-text">Tilbyr du bak-rattet trening for nybegynnere?</span>
+          <span class="faq-chevron" aria-hidden="true">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+              <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-3" aria-hidden="true">
+          <p class="faq-answer-text">Ja, vi tilbyr omfattende bak-rattet trening spesielt designet for nybegynnere. Våre instruktører er tålmodige og erfarne.</p>
+        </div>
+      </li>
+
+      <!-- Item 4 -->
+      <li class="faq-item" data-faq-item>
+        <button class="faq-question" data-faq-toggle aria-expanded="false" aria-controls="faq-answer-4">
+          <span class="faq-question-text">Er instruktørene dine sertifiserte og erfarne?</span>
+          <span class="faq-chevron" aria-hidden="true">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+              <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-4" aria-hidden="true">
+          <p class="faq-answer-text">Alle våre instruktører er fullt sertifiserte og har mange års erfaring med kjøreopplæring. De gjennomgår regelmessig oppdateringskurs.</p>
+        </div>
+      </li>
+
+    </ul>
+
+    <a href="#" class="faq-cta">Se alle vanlige spørsmål</a>
+
+  </div>
+
+  <!-- Right column — image -->
+  <div class="faq-right">
+    <img
+      src="/assets/images/faq-driving.jpg"
+      alt="Person driving a car"
+      loading="lazy"
+      class="faq-image"
+    />
+  </div>
+
+</section>
+
+<script>
+  // Accordion logic
+  document.querySelectorAll('[data-faq-item]').forEach(item => {
+    const toggle = item.querySelector('[data-faq-toggle]');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('is-open');
+    if (isOpen) answer.style.maxHeight = answer.scrollHeight + 'px';
+
+    toggle.addEventListener('click', () => {
+      const open = item.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open);
+      answer.setAttribute('aria-hidden', !open);
+      answer.style.maxHeight = open ? answer.scrollHeight + 'px' : '0';
+    });
+  });
+</script>
+
+</body>
+</html>

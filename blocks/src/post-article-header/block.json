@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/post-article-header",
+  "version": "1.0.0",
+  "title": "Post – Article Header",
+  "category": "ytf",
+  "icon": "heading",
+  "description": "Blog post header: breadcrumb, category tag, centred title, author/date meta and hero image.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": { "html": false },
+  "attributes": {
+    "postType": {
+      "type": "string",
+      "default": "post",
+      "enum": ["post", "news", "car"]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css",
+  "render":       "file:./render.php"
+}

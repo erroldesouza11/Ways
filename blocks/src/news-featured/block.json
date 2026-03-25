@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/news-featured",
+  "version": "1.0.0",
+  "title": "News – Featured Article",
+  "category": "ytf",
+  "icon": "star-filled",
+  "description": "Displays a single featured article. Select a post in the sidebar.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "Fremhevet artikkel"
+    },
+    "viewAllText": {
+      "type": "string",
+      "default": "Se alle artikler"
+    },
+    "viewAllUrl": {
+      "type": "string",
+      "default": "/nyheter"
+    },
+    "postType": {
+      "type": "string",
+      "default": "post"
+    },
+    "selectedPostId": {
+      "type": "number",
+      "default": 0
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": "Les mer"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

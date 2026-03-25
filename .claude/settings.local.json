@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(claude mcp:*)",
+      "Bash(curl:*)",
+      "WebFetch(domain:wp.aqlova.com)",
+      "Bash(npm run:*)",
+      "Bash(do:*)",
+      "Bash(node:*)",
+      "WebFetch(domain:api.figma.com)",
+      "WebFetch(domain:prnt.sc)",
+      "WebFetch(domain:img.lightshot.app)",
+      "mcp__browser__browser_navigate",
+      "mcp__browser__browser_take_screenshot",
+      "mcp__browser__browser_resize",
+      "mcp__browser__browser_evaluate",
+      "mcp__browser__browser_tabs",
+      "mcp__chrome-devtools__navigate_page",
+      "mcp__chrome-devtools__list_pages",
+      "Bash(taskkill /F /IM chrome.exe /T 2>/dev/null; taskkill /F /IM msedge.exe /T 2>/dev/null; echo \"done\")",
+      "Bash(Remove-Item -Force \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\ms-playwright\\\\mcp-chrome-56a07ed\\\\SingletonLock\" -ErrorAction SilentlyContinue; Remove-Item -Force \"C:\\\\Users\\\\user\\\\.cache\\\\chrome-devtools-mcp\\\\chrome-profile\\\\SingletonLock\" -ErrorAction SilentlyContinue; echo \"Locks cleared\")",
+      "Bash(rm -f \"/c/Users/user/AppData/Local/ms-playwright/mcp-chrome-56a07ed/SingletonLock\" 2>/dev/null && rm -f \"/c/Users/user/.cache/chrome-devtools-mcp/chrome-profile/SingletonLock\" 2>/dev/null && echo \"Cleared\")",
+      "Bash(taskkill /F /IM chrome.exe /T 2>&1 | tail -1; taskkill /F /IM chromium.exe /T 2>&1 | tail -1; sleep 2; echo \"done\")",
+      "Bash(powershell.exe -Command \"Get-Process | Where-Object {$_.ProcessName -like '*chrome*' -or $_.ProcessName -like '*playwright*'} | Select-Object Id, ProcessName, CPU | Format-Table\" 2>/dev/null)",
+      "mcp__chrome-devtools__evaluate_script",
+      "mcp__chrome-devtools__take_screenshot",
+      "Bash(cd \"C:/fixed-xampp/htdocs/wordpress/wp-content/themes/agent-theme/designs\" && \\\\\nsed -i 's/; background: white; display: block;/; display: block;/g' white-lotus.html && \\\\\necho \"done\")",
+      "mcp__chrome-devtools__new_page",
+      "mcp__chrome-devtools__select_page",
+      "mcp__chrome-devtools__resize_page",
+      "mcp__chrome-devtools__emulate",
+      "mcp__chrome-devtools__wait_for",
+      "Bash(mkdir:*)",
+      "Read(//c/xampp_new/apache/logs/**)",
+      "Read(//c/xampp_new/logs/**)",
+      "Read(//c/xampp_new/**)",
+      "Read(//c/xampp_new/htdocs/aiblocks/wp-content/**)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(c[''''slug''''],c[''''color'''']\\) for c in d[''''settings''''][''''color''''][''''palette'''']]\")",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(jq \"[.[0].text | fromjson | .. | objects | select\\(.type == \"\"text\"\"\\) | {id: .id, name: .name, text: .text}] | unique_by\\(.id\\)\" C:Usersflann.claudeprojectsc--xampp-new-htdocs-aiblocks-wp-content-themes-aiblocks3c8a4ca2-12d3-4f7c-a6df-2c08dfb813e2tool-resultsmcp-pencil-batch_get-1774345654830.txt)",
+      "Bash(for f:*)",
+      "Bash(echo \"=== $f ===\")",
+      "Read(//c/xampp_new/htdocs/aiblocks/wp-content/themes/aiblocks/blocks/src/$f/**)",
+      "Bash(done)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "Framelink_Figma_MCP",
+    "chrome-devtools"
+  ]
+}

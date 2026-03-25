@@ -1,0 +1,70 @@
+{
+  "apiVersion": 3,
+  "name": "agent-theme/hero-landing",
+  "version": "1.0.0",
+  "title": "Hero Landing",
+  "category": "ytf",
+  "icon": "cover-image",
+  "description": "Full-bleed hero with background image, heading, description and dual CTA buttons.",
+  "textdomain": "agent-theme",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Lær å kjøre med selvtillit og letthet"
+    },
+    "description": {
+      "type": "string",
+      "default": "Våre sertifiserte instruktører tilbyr personlig tilpassede kurs for automatiske og manuelle førerkort."
+    },
+    "primaryButtonText": {
+      "type": "string",
+      "default": "Bestill din første kjøretime"
+    },
+    "primaryButtonUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": "Se kursene"
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "backgroundImage": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "backgroundImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundVideo": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundVideoId": {
+      "type": "number",
+      "default": 0
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 40
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

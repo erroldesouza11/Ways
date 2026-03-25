@@ -1,0 +1,19 @@
+/**
+ * style.scss — news-cta
+ * Figma: CTA Section from News Page
+ * Orange bg, two action buttons: white + outlined.
+ */
+
+.wp-block-agent-theme-news-cta {
+    // Remove default WordPress block gap above this block — design has it flush
+    // against the section above it with no margin.
+    margin-top: 0 !important;
+
+    // ─── Secondary (outlined) button ─────────────────────────────────────────
+    // Tailwind cannot do border-color:white using a CSS-var color on an <a>
+    // without coupling to a hardcoded utility. Use SCSS instead.
+    .ncta-secondary-btn {
+        border: 1px solid var(--wp--preset--color--white);
+        border-radius: 4px;
+    }
+}

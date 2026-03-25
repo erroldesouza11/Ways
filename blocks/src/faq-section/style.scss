@@ -1,0 +1,152 @@
+/**
+ * style.scss — faq-section
+ * Accordion answer height transition (max-height animation) and bottom border
+ * on all-but-last items (.faq-item--bordered) require SCSS.
+ * Chevron rotation on open state uses a CSS class toggled by view.js.
+ */
+
+.wp-block-agent-theme-faq-section {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    .faq-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 48px;
+    }
+
+    // ── Header ────────────────────────────────────────────────────────────────
+
+    .faq-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .faq-eyebrow {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .faq-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // ── FAQ list ──────────────────────────────────────────────────────────────
+
+    .faq-list {
+        width: 100%;
+        max-width: 800px;
+    }
+
+    .faq-item {
+        padding: 24px 0;
+    }
+
+    // Bottom border on all items except last — cannot do :last-child removal in Tailwind JSX
+    .faq-item--bordered {
+        border-bottom: 1px solid var(--wp--preset--color--grey-light);
+    }
+
+    // ── Question button ───────────────────────────────────────────────────────
+
+    .faq-question {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+
+        span {
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--wp--preset--color--text-dark);
+        }
+    }
+
+    // Editor preview — not a button, just a div
+    .faq-question--editor {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    // Chevron icon
+    .faq-chevron {
+        flex-shrink: 0;
+        color: var(--wp--preset--color--text-gray);
+        // Rotation transition — cannot do rotate-on-class in Tailwind without JIT variant
+        transition: transform 0.25s ease;
+    }
+
+    // When item is open, chevron rotates 180° — toggled by view.js adding .faq-item--open
+    .faq-item--open .faq-chevron {
+        transform: rotate(180deg);
+    }
+
+    // ── Answer ────────────────────────────────────────────────────────────────
+
+    .faq-answer {
+        overflow: hidden;
+        // Smooth accordion open — max-height transition cannot be done in Tailwind
+        max-height: 0;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        padding-top: 0;
+
+        p {
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--wp--preset--color--text-gray);
+            margin: 0;
+        }
+
+        &[hidden] { display: none; } // JS uses hidden attr for initial state; remove on open
+
+        // Visible state (set by view.js via .faq-item--open)
+        &:not([hidden]) {
+            max-height: 600px;
+            padding-top: 14px;
+        }
+    }
+
+    // Editor preview — answers always visible
+    .faq-answer--preview {
+        max-height: none;
+        padding-top: 12px;
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .faq-inner { padding: 64px 24px; }
+    }
+
+    @media (max-width: 768px) {
+        .faq-inner { padding: 48px 16px; }
+    }
+}

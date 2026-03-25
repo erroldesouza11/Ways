@@ -1,0 +1,41 @@
+/**
+ * Editor-only styles for FAQ Module
+ */
+
+.faq-module-editor {
+    .faq-preview {
+        min-height: 400px;
+        
+        .faq-item {
+            cursor: pointer;
+            
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.02);
+            }
+        }
+        
+        .faq-question {
+            cursor: pointer;
+            
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+        }
+    }
+}
+
+// Inspector controls styling
+.components-panel__body {
+    .components-base-control {
+        margin-bottom: 16px;
+        
+        img {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    }
+    
+    .components-textarea-control__input {
+        min-height: 80px;
+    }
+}

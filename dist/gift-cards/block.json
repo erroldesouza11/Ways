@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/gift-cards",
+  "version": "1.0.0",
+  "title": "Gift Cards",
+  "category": "ytf",
+  "icon": "tickets-alt",
+  "description": "Hero section + three-column gift card option grid. Fully customizable.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "sectionEyebrow": {
+      "type": "string",
+      "default": "GAVEKORT"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Gavekortalternativer"
+    },
+    "cards": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "name": "Start-gavekort",
+          "description": "Perfekt for noen introduksjonskjøretimer. Ideelt for den som akkurat har startet kjørereisen.",
+          "priceAmount": "1 500 kr",
+          "imageUrl": "",
+          "imageId": 0,
+          "ctaText": "Kjøp nå",
+          "ctaUrl": "#",
+          "badge": "",
+          "isFeatured": false
+        },
+        {
+          "id": 2,
+          "name": "Populært gavekort",
+          "description": "Vårt mest populære alternativ. Dekker flere kjøretimer og gir et skikkelig forsprang på veien til førerkortet.",
+          "priceAmount": "3 000 kr",
+          "imageUrl": "",
+          "imageId": 0,
+          "ctaText": "Kjøp nå",
+          "ctaUrl": "#",
+          "badge": "Mest populær",
+          "isFeatured": false
+        },
+        {
+          "id": 3,
+          "name": "Premium gavekort",
+          "description": "Den ultimate gaven til en fremtidig sjåfør. Dekker en betydelig del av den fulle kurspakken.",
+          "priceAmount": "5 000 kr",
+          "imageUrl": "",
+          "imageId": 0,
+          "ctaText": "Kjøp nå — Best verdi",
+          "ctaUrl": "#",
+          "badge": "Best verdi",
+          "isFeatured": true
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/faq-section",
+  "version": "1.0.0",
+  "title": "FAQ Section",
+  "category": "ytf",
+  "icon": "editor-help",
+  "description": "Accordion FAQ section with eyebrow, heading and expandable question/answer items.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "FAQ"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Vanlige spørsmål"
+    },
+    "faqs": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "question": "Hvor lenge er gavekortene gyldige?",
+          "answer": "Alle gavekort fra Ways Trafikkskole er gyldige i 12 måneder fra kjøpsdato. Mottakeren kan bruke hele verdien i denne perioden."
+        },
+        {
+          "id": 2,
+          "question": "Hvordan løser mottakeren det inn?",
+          "answer": "Mottakeren får en unik kode via e-post. De viser denne koden når de bestiller kjøretimer på vår skole i Lillehammer, enten på nett eller personlig."
+        },
+        {
+          "id": 3,
+          "question": "Er leveringen digital eller fysisk?",
+          "answer": "Gavekort leveres digitalt via e-post. Du mottar en pent utformet e-post med gavekortkoden og din personlige melding."
+        },
+        {
+          "id": 4,
+          "question": "Kan jeg kjøpe et valgfritt beløp?",
+          "answer": "Ja! Kontakt oss direkte på +47 912 34 567, så kan vi lage et gavekort for et valgfritt beløp."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

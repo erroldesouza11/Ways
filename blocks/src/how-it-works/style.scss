@@ -1,0 +1,122 @@
+/**
+ * style.scss — how-it-works
+ * Circular icon container (border-radius: 50% with fixed size) and centered
+ * column layout. The icon circle background uses a theme color token.
+ */
+
+.wp-block-agent-theme-how-it-works {
+    width: 100%;
+    background: var(--wp--preset--color--beige-light);
+
+    .hiw-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 56px;
+    }
+
+    // ── Section header ────────────────────────────────────────────────────────
+
+    .hiw-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .hiw-eyebrow {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .hiw-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // ── Steps row ─────────────────────────────────────────────────────────────
+
+    .hiw-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 48px;
+        width: 100%;
+    }
+
+    .hiw-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    // ── Icon circle — fixed size circle with orange bg ────────────────────────
+
+    .hiw-step__circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%; // circle — cannot be expressed in Tailwind without rounded-full which clips the icon differently
+        background: var(--wp--preset--color--orange-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--wp--preset--color--white);
+        flex-shrink: 0;
+        margin-bottom: 4px;
+
+        svg { display: block; }
+    }
+
+    .hiw-step__label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .hiw-step__title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .hiw-step__desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .hiw-inner { padding: 64px 24px; }
+        .hiw-steps { gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+        .hiw-inner { padding: 48px 16px; }
+        .hiw-steps { grid-template-columns: 1fr; gap: 40px; }
+    }
+}

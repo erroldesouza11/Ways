@@ -1,0 +1,263 @@
+/**
+ * style.scss — course-list
+ * CSS Tailwind cannot express: object-fit, box-shadow, pseudo-elements.
+ */
+
+.wp-block-agent-theme-course-list {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    // ── Consistent inner wrapper ─────────────────────────────────────────────
+
+    .cl-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header — split row ───────────────────────────────────────────
+
+    .cl-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .cl-header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 500px;
+        flex-shrink: 0;
+    }
+
+    .cl-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .cl-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .cl-header-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        max-width: 420px;
+        margin: 0;
+    }
+
+    // ── Cards stack — vertical, full-width ───────────────────────────────────
+
+    .cl-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    // ── Course card — horizontal ─────────────────────────────────────────────
+
+    .cl-card {
+        display: flex;
+        height: 360px;
+        border-radius: 8px;
+        overflow: hidden;
+        // box-shadow cannot be expressed with theme tokens in Tailwind
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    // ── Left: image ──────────────────────────────────────────────────────────
+
+    .cl-card-image {
+        flex: 0 0 480px;
+        overflow: hidden;
+        background: var(--wp--preset--color--beige-light);
+
+        img {
+            width: 100%;
+            height: 100%;
+            // object-fit cannot be token-based in Tailwind arbitrary value
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    .cl-card:hover .cl-card-image img {
+        transform: scale(1.03);
+    }
+
+    .cl-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--wp--preset--color--beige-light);
+    }
+
+    // ── Right: body ──────────────────────────────────────────────────────────
+
+    .cl-card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 32px 40px;
+        overflow: hidden;
+    }
+
+    // ── Badge / category pill ────────────────────────────────────────────────
+
+    .cl-card-badge-row {
+        display: flex;
+    }
+
+    .cl-card-badge {
+        display: inline-block;
+        background: var(--wp--preset--color--peach-light);
+        color: var(--wp--preset--color--orange-accent);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 4px 12px;
+        border-radius: 99px;
+    }
+
+    // ── Card title ───────────────────────────────────────────────────────────
+
+    .cl-card-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.75rem;
+        font-weight: 700;
+        // letter-spacing value from Figma: -0.42px at 28px ≈ -0.015em
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // ── Card description ─────────────────────────────────────────────────────
+
+    .cl-card-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.9375rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+        // Clamp to 3 lines to keep cards uniform height
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    // ── Highlights row ───────────────────────────────────────────────────────
+
+    .cl-highlights {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .cl-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--wp--preset--color--text-gray);
+
+        svg {
+            flex-shrink: 0;
+            color: var(--wp--preset--color--grey);
+        }
+    }
+
+    // ── CTA button ───────────────────────────────────────────────────────────
+
+    .cl-cta-btn {
+        display: inline-block;
+        background: var(--wp--preset--color--text-dark);
+        color: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        padding: 10px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        align-self: flex-start;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .cl-inner {
+            padding: 64px 24px;
+        }
+
+        .cl-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .cl-card {
+            height: auto;
+        }
+
+        .cl-card-image {
+            flex: 0 0 320px;
+            min-height: 260px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .cl-inner {
+            padding: 48px 16px;
+        }
+
+        .cl-card {
+            flex-direction: column;
+        }
+
+        .cl-card-image {
+            flex: none;
+            height: 220px;
+            width: 100%;
+        }
+
+        .cl-card-body {
+            padding: 24px;
+            gap: 14px;
+        }
+
+        .cl-highlights {
+            gap: 16px;
+        }
+    }
+}

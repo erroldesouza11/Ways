@@ -1,0 +1,55 @@
+/**
+ * Editor styles for Pricing Table Block
+ */
+
+.agent-pricing-table {
+    .components-panel__body {
+        .components-base-control {
+            margin-bottom: 16px;
+        }
+        
+        .components-number-control {
+            input {
+                width: 100%;
+            }
+        }
+    }
+    
+    // Import the main styles for editor preview
+    .tab-navigation {
+        .tab-button {
+            cursor: pointer;
+            
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+    }
+    
+    // Editor-specific overrides
+    .pricing-input {
+        pointer-events: none;
+        background-color: #f8f9fa;
+        
+        &:focus {
+            outline: none;
+            border-color: var(--wp--preset--color--teal);
+            box-shadow: 0 0 0 2px rgba(47, 111, 106, 0.1);
+        }
+    }
+    
+    .remove-row {
+        opacity: 0.5;
+        
+        &:hover {
+            opacity: 1;
+        }
+    }
+    
+    // Make editor preview look clean
+    .pricing-row {
+        &:hover {
+            background-color: rgba(47, 111, 106, 0.02);
+        }
+    }
+}

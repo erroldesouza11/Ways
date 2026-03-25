@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/testimonials-slider",
+  "version": "1.0.0",
+  "title": "Instructors Slider",
+  "category": "ytf",
+  "icon": "admin-users",
+  "description": "A split-screen instructors slider with image on left and content on right.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "VÅRE INSTRUKTØRER"
+    },
+    "mainTitle": {
+      "type": "string",
+      "default": "Møt menneskene bak rattet"
+    },
+    "slides": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "name": "Ola",
+          "specialty": "Spesialist på manual- og sikkerhetskurs",
+          "description": "Med over 10 års erfaring er Ola kjent for sin rolige, strukturerte undervisningsstil - perfekt for elever som foretrekker manuell kjøring eller avansert sikkerhetsopplæring.",
+          "image": "",
+          "imageId": 0
+        },
+        {
+          "id": 2,
+          "name": "Anna",
+          "specialty": "Ekspert på automatgir og nye sjåfører",
+          "description": "Anna har hjulpet over 500 elever med å få førerkortet. Hun er spesielt dyktig til å jobbe med nervøse elever og skaper et trygt læringsmiljø.",
+          "image": "",
+          "imageId": 0
+        },
+        {
+          "id": 3,
+          "name": "Erik",
+          "specialty": "Trafikksikkerhet og defensiv kjøring",
+          "description": "Med bakgrunn fra politiet bringer Erik unik innsikt i trafikksikkerhet. Han fokuserer på å bygge selvtillit og gode kjørevaner.",
+          "image": "",
+          "imageId": 0
+        }
+      ]
+    },
+    "showNavigation": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

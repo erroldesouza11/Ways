@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/car-grid",
+  "version": "1.0.0",
+  "title": "Cars – Car Grid",
+  "category": "ytf",
+  "icon": "grid-view",
+  "description": "Displays all published cars in a responsive 2-column card grid.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "VÅR BILPARK"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Kjøretøyene vi bruker i opplæringen"
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": "Les mer"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css",
+  "render":       "file:./render.php"
+}

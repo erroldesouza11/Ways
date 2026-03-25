@@ -1,0 +1,49 @@
+/**
+ * editor.scss — course-cards
+ * Editor-only styles for the course cards block
+ */
+
+.course-cards-editor {
+    /* Match frontend styles but add editor-specific adjustments */
+    .course-section {
+        min-height: 200px;
+        border: 1px dashed #ddd;
+        border-radius: 4px;
+    }
+    
+    .course-card {
+        cursor: default;
+        
+        &:hover {
+            transform: none;
+        }
+    }
+    
+    .course-button,
+    .course-cta-button {
+        pointer-events: none;
+    }
+    
+    .no-courses-message {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        
+        p {
+            font-style: italic;
+        }
+    }
+}
+
+/* Inspector controls styling */
+.components-panel__body {
+    .components-base-control {
+        margin-bottom: 16px;
+    }
+    
+    .components-toggle-control {
+        .components-base-control__field {
+            margin-bottom: 0;
+        }
+    }
+}

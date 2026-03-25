@@ -1,0 +1,132 @@
+/**
+ * style.scss — car-features
+ * CSS that Tailwind cannot express: box-shadow, nth-child, object-fit.
+ */
+
+.wp-block-agent-theme-car-features {
+    width: 100%;
+    background: var(--wp--preset--color--beige-light);
+
+    .caf-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header ──────────────────────────────────────────────────────
+
+    .caf-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 48px;
+    }
+
+    .caf-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .caf-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+        max-width: 600px;
+    }
+
+    // ── 3-column grid ───────────────────────────────────────────────────────
+
+    .caf-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    // ── Feature card ────────────────────────────────────────────────────────
+
+    .caf-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: var(--wp--preset--color--white);
+        border-radius: 8px;
+        padding: 32px;
+        // box-shadow cannot be expressed with theme tokens in Tailwind arbitrary
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    // ── Icon wrap ───────────────────────────────────────────────────────────
+
+    .caf-icon-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        background: var(--wp--preset--color--peach-light);
+        border-radius: 12px;
+        flex-shrink: 0;
+
+        img {
+            width: 28px;
+            height: 28px;
+            // object-fit with fixed dimensions requires direct property
+            object-fit: contain;
+        }
+    }
+
+    .caf-icon-placeholder {
+        font-size: 20px;
+        color: var(--wp--preset--color--orange-accent);
+    }
+
+    // ── Card text ───────────────────────────────────────────────────────────
+
+    .caf-card-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .caf-card-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ── Responsive ──────────────────────────────────────────────────────────
+
+    @media (max-width: 900px) {
+        .caf-inner {
+            padding: 64px 24px;
+        }
+
+        .caf-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .caf-inner {
+            padding: 48px 16px;
+        }
+
+        .caf-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

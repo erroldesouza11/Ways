@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/student-testimonials",
+  "version": "1.0.0",
+  "title": "Student Testimonials",
+  "category": "ytf",
+  "icon": "format-quote",
+  "description": "Display student testimonials in a horizontal slider format.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "Hva våre studenter sier"
+    },
+    "testimonials": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "quote": "Ways Trafikkskole overgikk mine forventninger med sin profesjonalitet og engasjement. Jeg besto førprøven på første forsøk!",
+          "name": "Erik Jönsson",
+          "location": "Foberg",
+          "avatar": "",
+          "avatarId": 0
+        },
+        {
+          "id": 2,
+          "quote": "Den personlige tilnærmingen til undervisning hjalp meg raskt å forstå vanskelige konsepter. Jeg kunne ikke bedt om en bedre kjøreskole.",
+          "name": "Anna Löfgren",
+          "location": "Gjøvik",
+          "avatar": "",
+          "avatarId": 0
+        },
+        {
+          "id": 3,
+          "quote": "Deres forpliktelse til sikkerhet og grundig instruksjon er eksepsjonell. Jeg følte meg forberedt og trygg bak rattet.",
+          "name": "Lars Mikkelsen",
+          "location": "Lillehammer",
+          "avatar": "",
+          "avatarId": 0
+        },
+        {
+          "id": 4,
+          "quote": "Hele opplevelsen var fantastisk fra start til slutt. Instruktørene på Ways Trafikkskole gjorde hver time lærerik og morsom.",
+          "name": "Kristin Hansen",
+          "location": "Øyer",
+          "avatar": "",
+          "avatarId": 0
+        }
+      ]
+    },
+    "showNavigation": {
+      "type": "boolean",
+      "default": true
+    },
+    "quotesIconUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

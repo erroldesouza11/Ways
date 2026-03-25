@@ -1,0 +1,214 @@
+/**
+ * style.scss — car-grid
+ * CSS that Tailwind cannot express: pseudo-elements, nth-child, box-shadow, object-fit.
+ */
+
+.wp-block-agent-theme-car-grid {
+    width: 100%;
+
+    .cg-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header ──────────────────────────────────────────────────────
+
+    .cg-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 48px;
+    }
+
+    .cg-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .cg-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // ── Grid ────────────────────────────────────────────────────────────────
+
+    .cg-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    // ── Card ────────────────────────────────────────────────────────────────
+
+    .cg-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--wp--preset--color--white);
+        border-radius: 8px;
+        overflow: hidden;
+        // box-shadow cannot be expressed via Tailwind token-based arbitrary value
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+        }
+    }
+
+    // ── Card image ──────────────────────────────────────────────────────────
+
+    .cg-card-img-link {
+        display: block;
+        text-decoration: none;
+    }
+
+    .cg-card-img {
+        height: 220px;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            // object-fit cannot be combined with token-based sizing in Tailwind
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    .cg-card:hover .cg-card-img img {
+        transform: scale(1.04);
+    }
+
+    .cg-card-img-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--wp--preset--color--beige-light);
+    }
+
+    // ── Card body ───────────────────────────────────────────────────────────
+
+    .cg-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 24px;
+        flex: 1;
+    }
+
+    // Tag pill — uses peach-light bg + orange-accent text
+    .cg-card-tag {
+        display: inline-block;
+        background: var(--wp--preset--color--peach-light);
+        color: var(--wp--preset--color--orange-accent);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 4px 10px;
+        border-radius: 99px;
+        align-self: flex-start;
+    }
+
+    .cg-card-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.375rem;
+        font-weight: 700;
+        // letter-spacing cannot be expressed as a theme token in Tailwind arbitrary value
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+        margin: 0;
+
+        a {
+            color: var(--wp--preset--color--text-dark);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--wp--preset--color--orange-accent);
+            }
+        }
+    }
+
+    .cg-card-excerpt {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ── Badges row ──────────────────────────────────────────────────────────
+
+    .cg-card-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 4px;
+    }
+
+    .cg-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--wp--preset--color--text-gray);
+
+        img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+    }
+
+    // ── Read more ───────────────────────────────────────────────────────────
+
+    .cg-card-read-more {
+        display: inline-block;
+        margin-top: auto;
+        padding-top: 8px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--wp--preset--color--orange-accent);
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    // ── Responsive ──────────────────────────────────────────────────────────
+
+    @media (max-width: 900px) {
+        .cg-inner {
+            padding: 64px 24px;
+        }
+
+        .cg-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .cg-inner {
+            padding: 48px 16px;
+        }
+    }
+}

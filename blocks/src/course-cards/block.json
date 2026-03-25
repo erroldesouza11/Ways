@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/course-cards",
+  "version": "1.0.0",
+  "title": "Course Cards",
+  "category": "ytf",
+  "icon": "welcome-learn-more",
+  "description": "Display a grid of course cards with title, description, price, and CTA button.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "VÅRE KURS"
+    },
+    "mainTitle": {
+      "type": "string",
+      "default": "Kjøretimer designet rundt deg"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Se alle kurs"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "numberOfCourses": {
+      "type": "number",
+      "default": 4
+    },
+    "courseCategory": {
+      "type": "string",
+      "default": ""
+    },
+    "showExcerpt": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": true
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Lær mer"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

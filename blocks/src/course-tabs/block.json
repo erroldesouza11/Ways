@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/course-tabs",
+  "version": "1.0.0",
+  "title": "Courses – Course Tabs",
+  "category": "ytf",
+  "icon": "list-view",
+  "description": "Upcoming courses in a tabbed list, filtered by course_category taxonomy.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "KOMMENDE KURS"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Meld deg på kurs"
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "Vi kjører kurs jevnlig gjennom hele året. Velg en kategori nedenfor for å finne kurset som passer deg."
+    }
+  },
+  "render":        "file:./render.php",
+  "viewScript":    "file:./view.js",
+  "editorScript":  "file:./index.js",
+  "editorStyle":   "file:./index.css",
+  "style":         "file:./style-index.css"
+}

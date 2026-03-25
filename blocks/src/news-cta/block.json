@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/news-cta",
+  "version": "1.0.0",
+  "title": "News – CTA Section",
+  "category": "ytf",
+  "icon": "megaphone",
+  "description": "Full-width orange CTA banner with heading, description and two action buttons.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Klar for å sette deg bak rattet?"
+    },
+    "description": {
+      "type": "string",
+      "default": "Bestill din første kjøretime eller kom innom for et gratis introduksjonsmøte."
+    },
+    "primaryButtonText": {
+      "type": "string",
+      "default": "Bestill time"
+    },
+    "primaryButtonUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": "Se kursene"
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

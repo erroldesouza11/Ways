@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/car-featured",
+  "version": "1.0.0",
+  "title": "Cars – Featured Car",
+  "category": "ytf",
+  "icon": "star-filled",
+  "description": "Displays a single featured car with image, badges and CTA. Reusable on any page.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "selectedCarId": {
+      "type": "number",
+      "default": 0
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Se alle biler"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "/biler"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css",
+  "render":       "file:./render.php"
+}

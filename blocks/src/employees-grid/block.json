@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/employees-grid",
+  "version": "1.0.0",
+  "title": "Team – Employees Grid",
+  "category": "ytf",
+  "icon": "groups",
+  "description": "Displays a grid of employee cards. All content is managed inside the block.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "VÅRE INSTRUKTØRER"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Erfarne, sertifiserte og lidenskapelige"
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "Alle kjørelærere hos Ways Trafikkskole er Trafikkforum-sertifiserte og offentlig godkjente. Vi underviser på både norsk og engelsk."
+    },
+    "employees": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "photoUrl": "",
+          "photoId": 0,
+          "name": "Nathalia Castillo Bøe",
+          "role": "Faglig leder / Trafikklærer",
+          "bio": "Nathalia er faglig leder og sjefinstruktør hos Ways. Hennes lidenskap for motorsport brakte henne inn i trafikkopplæringen, og hun har aldri sett seg tilbake. Hun skaper et rolig og støttende læringsmiljø for alle elever.",
+          "carText": "Automat — Toyota Yaris",
+          "phoneText": "+47 912 34 567"
+        },
+        {
+          "id": 2,
+          "photoUrl": "",
+          "photoId": 0,
+          "name": "Erik Johansen",
+          "role": "Trafikklærer",
+          "bio": "Erik bringer over 10 års erfaring til teamet. Han er kjent for sin tålmodighet og tydelige kommunikasjon, og spesialiserer seg på å hjelpe nervøse førstegangselever til å bygge selvtillit bak rattet.",
+          "carText": "Manuell — Volkswagen Golf",
+          "phoneText": "+47 934 56 789"
+        },
+        {
+          "id": 3,
+          "photoUrl": "",
+          "photoId": 0,
+          "name": "Marte Solvang",
+          "role": "Trafikklærer",
+          "bio": "Marte begynte hos Ways i 2022 og bidrar med frisk energi og moderne undervisningsmetoder. Hun snakker flytende norsk og engelsk og er spesielt populær blant internasjonale elever.",
+          "carText": "Automat — Tesla Model 3",
+          "phoneText": "+47 456 78 901"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

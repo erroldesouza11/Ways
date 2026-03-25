@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "figmaFile": "klEXQaRuL4unjyypS2lOW2",
+  "baseUrl": "http://localhost/aiblocks/sample-page/",
+  "tolerance": {
+    "dimensions": 2,
+    "spacing": 2,
+    "typography": 1,
+    "colors": 5
+  },
+  "sections": {
+    "hero-section": {
+      "nodeId": "86-793",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-hero-landing",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "course-cards": {
+      "nodeId": "86-889",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-course-cards",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "hero-ways": {
+      "nodeId": "86-899",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-hero-ways",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "pricing-table": {
+      "nodeId": "86-1085",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-pricing-table",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "usp-block": {
+      "nodeId": "86-801",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-usp-block",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "testimonials-slider": {
+      "nodeId": "86-908",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-testimonials-slider",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "student-testimonials": {
+      "nodeId": "86-863",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-student-testimonials",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "faq-module": {
+      "nodeId": "86-909",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-faq-module",
+      "viewports": ["desktop", "tablet", "mobile"]
+    },
+    "latest-blogs": {
+      "nodeId": "0-1",
+      "url": "/",
+      "rootSelector": ".wp-block-agent-theme-latest-blogs",
+      "viewports": ["desktop", "tablet", "mobile"]
+    }
+  },
+  "viewportPresets": {
+    "desktop": {
+      "width": 1440,
+      "height": 1080
+    },
+    "tablet": {
+      "width": 768,
+      "height": 1024
+    },
+    "mobile": {
+      "width": 375,
+      "height": 667
+    }
+  }
+}

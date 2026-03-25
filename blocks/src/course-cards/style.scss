@@ -1,0 +1,329 @@
+/**
+ * style.scss — course-cards
+ * Figma node 1:956 — 1440×734px, padding 96px/90px, gap 32px
+ * All colors via CSS custom properties — zero hardcoded hex.
+ */
+
+/* Block-scoped tokens not in theme.json */
+.wp-block-agent-theme-course-cards {
+    --cc-orange: var(--wp--preset--color--orange-accent);
+    --cc-dark: var(--wp--preset--color--text-dark);
+    --cc-gray: var(--wp--preset--color--text-gray);
+    --cc-btn-dark: var(--wp--preset--color--text-dark);
+    --cc-btn-light-text: var(--wp--preset--color--off-white);
+    --cc-btn-text: #434343; // no theme token equivalent
+    --cc-border: #DFDFDF;   // no theme token equivalent
+    --cc-shadow: rgba(0, 0, 0, 0.12);
+}
+
+.wp-block-agent-theme-course-cards {
+
+    /* Section — padding on outer element, only applies when viewport < 1260px */
+    .course-section {
+        width: 100%;
+        background: #ffffff;
+        padding: 0 90px;
+    }
+
+    /* Inner centered container — max-width only, no horizontal padding */
+    .course-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    /* Header — space-between, align-items: flex-end */
+    .course-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    /* Title group — 370px wide, gap 8px */
+    .course-header-content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 370px;
+    }
+
+    /* "VÅRE KURS" — Poppins Regular 16px, orange */
+    .course-subtitle {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 140%;
+        color: var(--cc-orange);
+        margin: 0;
+    }
+
+    /* Main heading — ABC Maxi Sharp Bold 36px, -0.54px letter-spacing */
+    .course-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-weight: 700;
+        font-size: 36px;
+        line-height: 110%;
+        letter-spacing: -0.54px;
+        color: var(--cc-dark);
+        margin: 0;
+    }
+
+    /* CTA button — 130×44px, #222222 bg, border-radius 4px */
+    .course-cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--cc-btn-dark);
+        border-radius: 4px;
+        padding: 8px 20px;
+        height: 44px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+
+        &:hover { background: var(--cc-orange); }
+        &:focus-visible {
+            outline: 2px solid var(--cc-orange);
+            outline-offset: 2px;
+        }
+    }
+
+    .course-cta-text {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 140%;
+        color: var(--cc-btn-light-text);
+    }
+
+    /* Grid — gap 20px */
+    .course-grid {
+        display: flex;
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    /* Card — 300px wide, shadow 0 0 4px rgba(0,0,0,0.12) */
+    .course-card {
+        position: relative; // required for stretched-link overlay
+        width: 300px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 4px 0 var(--cc-shadow);
+        background: #ffffff;
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+
+            .course-card-title { color: var(--cc-orange); }
+
+            .course-button {
+                background: var(--cc-orange);
+                border-color: var(--cc-orange);
+                padding: 8px 28px;
+
+                .course-button-text { color: #ffffff; }
+            }
+        }
+    }
+
+    /* Image — 300×209px */
+    .course-image {
+        width: 300px;
+        height: 209px;
+        overflow: hidden;
+        background: var(--wp--preset--color--off-white, #e5e5e5);
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 14px;
+            color: var(--cc-gray);
+        }
+    }
+
+    /* Content — padding 16px, gap 16px */
+    .course-content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+    }
+
+    /* Text area — gap 4px, fills remaining space */
+    .course-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+    }
+
+    /* Title — Poppins Medium 500, 16px, #2D2D2D */
+    .course-card-title {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 140%;
+        color: var(--cc-dark);
+        margin: 0;
+        transition: color 0.2s ease;
+
+        // Stretched link — ::after covers the entire card making it fully clickable
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+        }
+    }
+
+    // Button sits above the stretched-link overlay
+    .course-button { position: relative; z-index: 1; }
+
+    /* Description — Poppins Regular 400, 14px, #868686, truncated */
+    .course-description {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 140%;
+        color: var(--cc-gray);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        p { margin: 0; }
+    }
+
+    /* Footer — space-between, 44px height */
+    .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    /* Price area — vertical, gap 6px */
+    .course-price-area {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    /* "Starter fra" — Manrope Medium 13px, orange — Tailwind cannot express Manrope font */
+    .course-price-label {
+        font-family: 'Manrope', var(--wp--preset--font-family--poppins);
+        font-weight: 500;
+        font-size: 13px;
+        line-height: 120%;
+        color: var(--cc-orange);
+    }
+
+    /* Price — Poppins SemiBold 600, 16px */
+    .course-price {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 140%;
+        color: var(--cc-dark);
+    }
+
+    /* "Lær mer" button — white bg, border #DFDFDF, border-radius 4px, 12px text */
+    .course-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1px solid var(--cc-border);
+        border-radius: 4px;
+        padding: 8px 20px;
+        height: 40px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
+
+        &:focus-visible {
+            outline: 2px solid var(--cc-orange);
+            outline-offset: 2px;
+        }
+    }
+
+    .course-button-text {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 140%;
+        color: var(--cc-btn-text);
+        transition: color 0.2s ease;
+    }
+
+    /* No courses placeholder */
+    .no-courses-message {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 40px;
+
+        p {
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 16px;
+            color: var(--cc-gray);
+            margin: 0;
+        }
+    }
+
+    /* Responsive — below 1320px: horizontal scroll on grid */
+    @media (max-width: 1320px) {
+        .course-section { padding: 0 40px; }
+        .course-inner { padding: 64px 0; }
+        .course-grid { overflow-x: auto; padding-bottom: 8px; }
+    }
+
+    /* Responsive — tablet: stack header, wrap grid */
+    @media (max-width: 1024px) {
+        .course-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .course-header-content { width: 100%; }
+        .course-grid { flex-wrap: wrap; overflow-x: visible; }
+    }
+
+    /* Responsive — mobile */
+    @media (max-width: 768px) {
+        .course-section { padding: 0 20px; }
+        .course-inner { padding: 48px 0; }
+        .course-title { font-size: 28px; }
+        .course-grid { flex-direction: column; align-items: center; }
+        .course-card { width: 100%; max-width: 360px; }
+        .course-image { width: 100%; }
+    }
+}

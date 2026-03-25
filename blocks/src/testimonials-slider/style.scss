@@ -1,0 +1,63 @@
+/**
+ * style.scss - testimonials-slider (Instructors Slider)
+ * Only CSS that Tailwind cannot express.
+ * All colors via theme.json tokens - zero hardcoded hex.
+ */
+
+.wp-block-agent-theme-testimonials-slider {
+
+    // Image panel: aspect-ratio for contained image layout + position:relative for absolute children
+    // Tailwind arbitrary aspect-ratio can be inconsistent across WP versions
+    .instructors-image-panel {
+        aspect-ratio: 4 / 3;
+        min-height: 300px;
+        position: relative;
+    }
+
+    // Image slides: opacity transition + stacking
+    // Tailwind cannot do .active class toggling with transitions
+    .instructor-image {
+        opacity: 0;
+        transition: opacity 0.4s ease;
+
+        &.active {
+            opacity: 1;
+        }
+    }
+
+    // Content slides: display toggle
+    .instructor-content {
+        display: none;
+
+        &.active {
+            display: block;
+        }
+    }
+
+    // Nav buttons: reset WP theme button styles
+    .instructor-nav-prev,
+    .instructor-nav-next {
+        box-shadow: none !important;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--orange-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    // Responsive
+    @media (max-width: 1024px) {
+        .instructors-image-panel {
+            aspect-ratio: 16 / 9;
+            min-height: 250px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .instructors-image-panel {
+            aspect-ratio: 4 / 3;
+            min-height: 220px;
+        }
+    }
+}

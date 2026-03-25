@@ -1,0 +1,224 @@
+/**
+ * style.scss — news-newsletter
+ * Figma: Newsletter section from News Page
+ * Background: beige-light. Two-column: left text, right form (480px).
+ */
+
+.wp-block-agent-theme-news-newsletter {
+
+    // ─── Section wrapper ─────────────────────────────────────────────────────
+    .nnl-section {
+        width: 100%;
+        background-color: var(--wp--preset--color--beige-light);
+        padding: 0 90px;
+    }
+
+    // ─── Inner two-column layout ──────────────────────────────────────────────
+    // flex row with gap 80px — no media queries here, responsive below
+    .nnl-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 72px 0;
+        display: flex;
+        align-items: center;
+        gap: 80px;
+    }
+
+    // ─── Left column ─────────────────────────────────────────────────────────
+    .nnl-left {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nnl-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.48px;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .nnl-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ─── Right column ────────────────────────────────────────────────────────
+    .nnl-right {
+        width: 480px;
+        flex-shrink: 0;
+    }
+
+    .nnl-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    // ─── Input + button row ──────────────────────────────────────────────────
+    // inline flex — Tailwind cannot style native input ::placeholder color
+    .nnl-input-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .nnl-input {
+        flex: 1;
+        height: 48px;
+        padding: 0 16px;
+        background-color: var(--wp--preset--color--white);
+        border: 1px solid var(--wp--preset--color--grey-light);
+        border-radius: 4px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--wp--preset--color--text-dark);
+        outline: none;
+        transition: border-color 0.2s ease;
+
+        &::placeholder { color: var(--wp--preset--color--text-gray); }
+        &:focus { border-color: var(--wp--preset--color--orange-accent); }
+    }
+
+    .nnl-btn {
+        height: 48px;
+        padding: 0 24px;
+        background-color: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+        flex-shrink: 0;
+
+        &:hover { opacity: 0.9; }
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--orange-accent);
+            outline-offset: 2px;
+        }
+        &:disabled { opacity: 0.6; cursor: not-allowed; }
+    }
+
+    // ─── Feedback message ────────────────────────────────────────────────────
+    .nnl-feedback {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        font-weight: 400;
+        margin: 0;
+
+        &[data-state='success'] { color: #2e6b3f; } // forest-green equivalent
+        &[data-state='error']   { color: #b7423a; } // terracotta equivalent
+    }
+
+    // ─── Privacy note ─────────────────────────────────────────────────────────
+    .nnl-privacy {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ─── Editor preview ──────────────────────────────────────────────────────
+    .nnl-editor-preview {
+        padding: 32px 40px;
+        background-color: var(--wp--preset--color--beige-light);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nnl-editor-label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        margin: 0;
+    }
+
+    .nnl-editor-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .nnl-editor-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    .nnl-editor-form-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+        max-width: 480px;
+    }
+
+    .nnl-editor-input {
+        flex: 1;
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--wp--preset--color--grey-light);
+        border-radius: 4px;
+        background: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    .nnl-editor-btn {
+        height: 44px;
+        padding: 0 20px;
+        background-color: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    // ─── Responsive ──────────────────────────────────────────────────────────
+    @media (max-width: 1200px) {
+        .nnl-section { padding: 0 40px; }
+        .nnl-inner   { gap: 48px; }
+    }
+
+    @media (max-width: 1024px) {
+        .nnl-inner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 56px 0;
+        }
+        .nnl-right { width: 100%; }
+    }
+
+    @media (max-width: 768px) {
+        .nnl-section { padding: 0 20px; }
+        .nnl-inner   { padding: 40px 0; gap: 32px; }
+        .nnl-title   { font-size: 26px; }
+        .nnl-input-row { flex-direction: column; }
+        .nnl-btn { height: 44px; }
+    }
+}

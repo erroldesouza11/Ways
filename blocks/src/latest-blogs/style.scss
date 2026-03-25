@@ -1,0 +1,217 @@
+/**
+ * style.scss — latest-blogs
+ * Matches Figma node 1:931 exactly.
+ * All theme.json colors via var(--wp--preset--color--*).
+ * Design-specific values not in theme.json defined as block-scoped CSS vars.
+ */
+
+.wp-block-agent-theme-latest-blogs {
+
+    // ─── Block-scoped design tokens ──────────────────────────────────────────
+    // Section bg: beige-light (#E5E5DB) at 50% opacity — Tailwind cannot do opacity on bg-color only
+    --lb-section-bg: rgba(229, 229, 219, 1);
+    // Button bg: #222222 — closest token is near-black (#141414), use exact value
+    --lb-btn-bg: #222222;
+    // Card shadow: from Figma effects
+    --lb-card-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.12);
+
+    // ─── Section wrapper ─────────────────────────────────────────────────────
+    .blog-section {
+        width: 100%;
+        background-color: var(--lb-section-bg);
+        padding: 0 90px;
+    }
+
+    // ─── Inner centered container ─────────────────────────────────────────────
+    .blog-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 72px 0;
+    }
+
+    // ─── Header row ──────────────────────────────────────────────────────────
+    .blog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .blog-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.1; // 39.6px from Figma
+        letter-spacing: -0.54px;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // CTA button — dark bg, light text, border-radius 4px
+    .blog-cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 20px;
+        height: 44px;
+        background-color: var(--lb-btn-bg);
+        border-radius: 4px;
+        color: var(--wp--preset--color--off-white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.4;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: var(--wp--preset--color--orange-accent);
+        }
+    }
+
+    // ─── Cards grid ──────────────────────────────────────────────────────────
+    // 4 equal-width cards, 20px gap, no wrap
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    // ─── Individual card ─────────────────────────────────────────────────────
+    .blog-card {
+        position: relative; // required for stretched-link overlay
+        background-color: var(--wp--preset--color--white);
+        box-shadow: var(--lb-card-shadow);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
+
+            .blog-card-title {
+                color: var(--wp--preset--color--orange-accent);
+            }
+        }
+    }
+
+    .blog-card-link {
+        display: block;
+        text-decoration: none;
+    }
+
+    // Image: 300×240 from Figma (ratio ~5:4)
+    .blog-image {
+        width: 100%;
+        aspect-ratio: 300 / 240;
+        overflow: hidden;
+        background-color: var(--wp--preset--color--off-white);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    // Content: padding 24px h / 16px v, gap 4px between title and excerpt
+    .blog-content {
+        padding: 16px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+    }
+
+    .blog-card-title {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4; // 22.4px
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+        transition: color 0.2s ease;
+
+        // 2-line clamp matching Figma textTruncation: ENDING, maxLines: 2
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        // Stretched link — ::after covers the entire card making it fully clickable
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+        }
+    }
+
+    .blog-description {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4; // 16.8px
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+
+        // 2-line clamp matching Figma maxLines: 2
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .no-posts {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    // ─── Responsive ──────────────────────────────────────────────────────────
+    @media (max-width: 1200px) {
+        .blog-section {
+            padding: 0 40px;
+        }
+
+        .blog-inner {
+            padding: 64px 0;
+        }
+
+        .blog-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .blog-section {
+            padding: 0 20px;
+        }
+
+        .blog-inner {
+            padding: 48px 0;
+        }
+
+        .blog-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .blog-title {
+            font-size: 28px;
+        }
+
+        .blog-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

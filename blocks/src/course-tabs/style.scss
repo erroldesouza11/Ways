@@ -1,0 +1,371 @@
+/**
+ * style.scss — course-tabs
+ * Tab active/inactive states, spot pill colours, card row layout.
+ * These cannot be expressed with Tailwind — dynamic state classes + specific
+ * status colours not in theme.json.
+ */
+
+.wp-block-agent-theme-course-tabs {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    // ── Inner wrapper ────────────────────────────────────────────────────────
+
+    .ct-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header ───────────────────────────────────────────────────────
+
+    .ct-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .ct-header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .ct-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .ct-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .ct-header-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        max-width: 420px;
+        margin: 0;
+    }
+
+    // ── Tab bar ──────────────────────────────────────────────────────────────
+
+    .ct-tabs {
+        display: flex;
+        align-items: flex-end;
+        // Bottom border creates the continuous underline for inactive tabs
+        border-bottom: 2px solid var(--wp--preset--color--grey-light);
+        margin-bottom: 24px;
+    }
+
+    .ct-tab {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 10px 24px;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: var(--wp--preset--color--text-gray);
+        border-radius: 0;
+        // Extend 2px down to cover the container's border-bottom
+        margin-bottom: -2px;
+        transition: color 0.15s ease, background 0.15s ease;
+        white-space: nowrap;
+
+        &:hover:not(.ct-tab--active) {
+            color: var(--wp--preset--color--text-dark);
+        }
+    }
+
+    .ct-tab--active {
+        // Active tab: dark bg, white text, rounded top — covers the border
+        background: var(--wp--preset--color--text-dark);
+        color: var(--wp--preset--color--white);
+        font-weight: 600;
+        border-radius: 4px 4px 0 0;
+        border-bottom: 2px solid var(--wp--preset--color--text-dark);
+    }
+
+    // ── Course list ──────────────────────────────────────────────────────────
+
+    .ct-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // ── Course row ───────────────────────────────────────────────────────────
+
+    .ct-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px 32px;
+        border: 1px solid var(--wp--preset--color--grey-light);
+        border-radius: 8px;
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            // box-shadow not expressible with theme tokens
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        }
+    }
+
+    // Full/sold-out course is dimmed
+    .ct-row--full {
+        opacity: 0.5;
+    }
+
+    // Hidden by tab filter
+    .ct-row--hidden {
+        display: none;
+    }
+
+    // ── Left side ────────────────────────────────────────────────────────────
+
+    .ct-row-left {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .ct-date {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 56px;
+        flex-shrink: 0;
+    }
+
+    .ct-date-day {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--wp--preset--color--text-dark);
+    }
+
+    .ct-date-month {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--text-gray);
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    .ct-divider {
+        width: 1px;
+        height: 48px;
+        background: var(--wp--preset--color--grey-light);
+        flex-shrink: 0;
+    }
+
+    .ct-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .ct-course-name {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--wp--preset--color--text-dark);
+    }
+
+    .ct-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .ct-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--wp--preset--color--text-gray);
+
+        svg {
+            flex-shrink: 0;
+            color: var(--wp--preset--color--grey);
+        }
+    }
+
+    // ── Right side ───────────────────────────────────────────────────────────
+
+    .ct-row-right {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex-shrink: 0;
+    }
+
+    .ct-price {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+    }
+
+    .ct-price-value {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--wp--preset--color--text-dark);
+        white-space: nowrap;
+    }
+
+    .ct-price-label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    // ── Spots pill — status colours not in theme.json ────────────────────────
+
+    .ct-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        white-space: nowrap;
+    }
+
+    .ct-pill-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    // Green — available (>3 spots)
+    .ct-pill--green {
+        background: #dcfce7;
+        color: #166534;
+
+        .ct-pill-dot { background: #22c55e; }
+    }
+
+    // Orange — low availability (1–3 spots)
+    .ct-pill--orange {
+        background: #fff7ed;
+        color: #9a3412;
+
+        .ct-pill-dot { background: #f97316; }
+    }
+
+    // Red — full
+    .ct-pill--red {
+        background: #fee2e2;
+        color: #991b1b;
+
+        .ct-pill-dot { background: #ef4444; }
+    }
+
+    // ── Buttons ──────────────────────────────────────────────────────────────
+
+    .ct-btn {
+        display: inline-block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+
+        &:hover { opacity: 0.85; }
+    }
+
+    .ct-btn--orange {
+        background: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white);
+    }
+
+    .ct-btn--outline {
+        background: transparent;
+        color: var(--wp--preset--color--text-dark);
+        border: 1px solid var(--wp--preset--color--text-dark);
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .ct-inner {
+            padding: 64px 24px;
+        }
+
+        .ct-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .ct-tabs {
+            overflow-x: auto;
+            scrollbar-width: none;
+            &::-webkit-scrollbar { display: none; }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .ct-inner {
+            padding: 48px 16px;
+        }
+
+        .ct-row {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 16px;
+        }
+
+        .ct-row-left {
+            gap: 16px;
+        }
+
+        .ct-row-right {
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ct-price {
+            align-items: flex-start;
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/booking-form",
+  "version": "1.0.0",
+  "title": "Booking Form",
+  "category": "ytf",
+  "icon": "calendar-alt",
+  "description": "Three-step booking form: lesson type selection → date/time calendar → contact details & confirmation.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "step1Heading": {
+      "type": "string",
+      "default": "Hvilken type kjøretime vil du bestille?"
+    },
+    "step1Subheading": {
+      "type": "string",
+      "default": "Velg kategorien som passer dine behov best. Alle kjøretimer er 45 minutter med mindre annet er oppgitt."
+    },
+    "step3Heading": {
+      "type": "string",
+      "default": "Dine opplysninger"
+    },
+    "step3Subheading": {
+      "type": "string",
+      "default": "Vi sender en bekreftelse til e-posten din innen noen timer etter at vi har mottatt bestillingen."
+    },
+    "policyText": {
+      "type": "string",
+      "default": "Jeg godtar avbestillingsreglene – avbestilling må gjøres 24 timer i forveien."
+    },
+    "submitText": {
+      "type": "string",
+      "default": "Bekreft bestillingsforespørsel"
+    },
+    "confirmNote": {
+      "type": "string",
+      "default": "Dette sender en bestillingsforespørsel. Vi bekrefter via e-post eller telefon innen noen timer."
+    },
+    "emailRecipient": {
+      "type": "string",
+      "default": ""
+    },
+    "lessonTypes": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "icon": "car",
+          "title": "Klasse B – Manuell",
+          "description": "Vanlig bilførerkort med manuelt gir. Mest populære valg.",
+          "price": "850 kr",
+          "categorySlug": ""
+        },
+        {
+          "id": 2,
+          "icon": "car",
+          "title": "Klasse B – Automat",
+          "description": "Bilførerkort med automatgir. Flott for de som vil fokusere på trafikken.",
+          "price": "850 kr",
+          "categorySlug": ""
+        },
+        {
+          "id": 3,
+          "icon": "truck",
+          "title": "Klasse BE – Tilhenger",
+          "description": "Utvid førerkortet ditt til å trekke tilhengere opp til 7 000 kg totalvekt.",
+          "price": "950 kr",
+          "categorySlug": ""
+        },
+        {
+          "id": 4,
+          "icon": "book-open",
+          "title": "Gratis introduksjonsmøte",
+          "description": "30 min møte med kjørelærer for å planlegge opplæringsløpet. Gratis.",
+          "price": "Gratis",
+          "categorySlug": ""
+        }
+      ]
+    }
+  },
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

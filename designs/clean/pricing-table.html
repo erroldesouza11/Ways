@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Table — Clean Design</title>
+    <style>
+        :root {
+            --color-text-dark: #1e1e1e;
+            --color-text-gray: #999999;
+            --color-orange-accent: #eb7800;
+            --color-beige-light: #F5F1ED;
+            --color-active-sidebar: #FFF5EB;
+            --color-grey-light: #E5E5E5;
+            --color-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: var(--color-white);
+        }
+
+        .pricing-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            background: var(--color-white);
+        }
+
+        /* ── Title ─────────────────────────────────────────────────────────── */
+        .main-title {
+            padding: 24px 90px;
+        }
+
+        .main-title h1 {
+            font-family: 'ABC Maxi Sharp', 'Inter', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.54px;
+            color: var(--color-text-dark);
+        }
+
+        /* ── Tab section ───────────────────────────────────────────────────── */
+        .tabbed-section {
+            padding: 0 90px;
+        }
+
+        .main-tab-navigation {
+            display: flex;
+            gap: 4px;
+        }
+
+        /* Inactive tab: orange bg at 16% opacity */
+        .pricing-main-tab {
+            padding: 4px 36px;
+            height: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            background-color: var(--color-orange-accent);
+            color: var(--color-text-dark);
+            opacity: 0.16;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .pricing-main-tab:hover {
+            opacity: 0.5;
+        }
+
+        /* Active tab: full opacity, white text */
+        .pricing-main-tab.is-active {
+            opacity: 1;
+            color: var(--color-white);
+        }
+
+        /* ── Content area ──────────────────────────────────────────────────── */
+        .pricing-content-area {
+            background-color: var(--color-beige-light);
+            border-radius: 0 8px 8px 8px;
+            display: flex;
+            min-height: 608px;
+        }
+
+        /* ── Left sidebar ──────────────────────────────────────────────────── */
+        .sidebar {
+            width: 300px;
+            padding-top: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar-items {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .pricing-sidebar-item {
+            width: 300px;
+            height: 46px;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--color-orange-accent);
+            background-color: transparent;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .pricing-sidebar-item:hover {
+            background-color: var(--color-active-sidebar);
+        }
+
+        .pricing-sidebar-item.is-active {
+            background-color: var(--color-active-sidebar);
+        }
+
+        .pricing-sidebar-item span {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sidebar-divider {
+            width: 280px;
+            height: 1px;
+            background: var(--color-grey-light);
+            margin: 4px 0;
+        }
+
+        .sidebar-total {
+            width: 300px;
+            height: 46px;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-total span {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ── Right content panel ───────────────────────────────────────────── */
+        .table-content {
+            flex: 1;
+            padding: 40px 0 24px 0;
+        }
+
+        .table-container {
+            background: var(--color-white);
+            border: 1px solid var(--color-grey-light);
+            border-radius: 8px;
+            margin-right: 16px;
+        }
+
+        /* Native scrollbar — only visible on overflow */
+        .pricing-panel-inner {
+            padding: 24px;
+            max-height: 554px;
+            overflow-y: auto;
+        }
+
+        .pricing-panel-inner::-webkit-scrollbar { width: 6px; }
+        .pricing-panel-inner::-webkit-scrollbar-track { background: #F0F0F0; border-radius: 99px; }
+        .pricing-panel-inner::-webkit-scrollbar-thumb { background: #C8C8C8; border-radius: 99px; }
+        .pricing-panel-inner::-webkit-scrollbar-thumb:hover { background: #B0B0B0; }
+
+        .content-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-grey-light);
+        }
+
+        .content-item:last-child { border-bottom: none; }
+
+        .content-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .content-item-left { flex: 1; }
+
+        .content-item-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .content-item-description {
+            font-size: 14px;
+            color: var(--color-text-gray);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.4;
+        }
+
+        .content-item-meta {
+            text-align: right;
+            min-width: 80px;
+            margin-left: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .content-item-duration {
+            font-size: 14px;
+            color: var(--color-text-gray);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .content-item-price {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ── Hidden utility ────────────────────────────────────────────────── */
+        .pricing-hidden { display: none !important; }
+
+        /* ── Responsive ────────────────────────────────────────────────────── */
+        @media (max-width: 1200px) {
+            .pricing-content-area { flex-direction: column; }
+            .sidebar { width: 100%; padding: 24px; }
+            .pricing-sidebar-item, .sidebar-total { width: 100%; }
+            .table-content { padding: 24px; }
+            .table-container { margin-right: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .main-title, .tabbed-section { padding-left: 20px; padding-right: 20px; }
+            .main-title h1 { font-size: 28px; }
+            .main-tab-navigation { flex-wrap: wrap; gap: 2px; }
+            .pricing-main-tab { flex: 1; min-width: 60px; padding: 4px 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+
+        <div class="main-title">
+            <h1>Rimelige planer og pakker for hver sjåfør</h1>
+        </div>
+
+        <div class="tabbed-section">
+            <div class="main-tab-navigation">
+                <button class="pricing-main-tab is-active" data-main-tab="kamp">Kamp</button>
+                <button class="pricing-main-tab" data-main-tab="b">B</button>
+                <button class="pricing-main-tab" data-main-tab="tg">TG</button>
+                <button class="pricing-main-tab" data-main-tab="vaere">VÆRE</button>
+                <button class="pricing-main-tab" data-main-tab="b96">B96</button>
+            </div>
+
+            <div class="pricing-content-area">
+
+                <!-- Sidebar: Kamp -->
+                <div class="sidebar" data-sidebar-content="kamp">
+                    <div class="sidebar-items">
+                        <div class="pricing-sidebar-item is-active" data-sidebar-tab="kjøretid">
+                            <span>Kjøretid</span><span>4 250 kr</span>
+                        </div>
+                        <div class="pricing-sidebar-item" data-sidebar-tab="kurs">
+                            <span>Kurs</span><span>4 600 kr</span>
+                        </div>
+                        <div class="pricing-sidebar-item" data-sidebar-tab="annen">
+                            <span>Annen</span><span>1 540 kr</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-total">
+                        <span>Total</span><span>10 390 kr</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar: B -->
+                <div class="sidebar pricing-hidden" data-sidebar-content="b">
+                    <div class="sidebar-items">
+                        <div class="pricing-sidebar-item is-active" data-sidebar-tab="kjøretid">
+                            <span>Kjøretid</span><span>3 500 kr</span>
+                        </div>
+                        <div class="pricing-sidebar-item" data-sidebar-tab="kurs">
+                            <span>Kurs</span><span>3 800 kr</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-total">
+                        <span>Total</span><span>7 300 kr</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar: TG -->
+                <div class="sidebar pricing-hidden" data-sidebar-content="tg">
+                    <div class="sidebar-items">
+                        <div class="pricing-sidebar-item is-active" data-sidebar-tab="kjøretid">
+                            <span>Kjøretid</span><span>2 800 kr</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-total">
+                        <span>Total</span><span>2 800 kr</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar: VÆRE -->
+                <div class="sidebar pricing-hidden" data-sidebar-content="vaere">
+                    <div class="sidebar-items">
+                        <div class="pricing-sidebar-item is-active" data-sidebar-tab="kjøretid">
+                            <span>Kjøretid</span><span>3 100 kr</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-total">
+                        <span>Total</span><span>3 100 kr</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar: B96 -->
+                <div class="sidebar pricing-hidden" data-sidebar-content="b96">
+                    <div class="sidebar-items">
+                        <div class="pricing-sidebar-item is-active" data-sidebar-tab="kjøretid">
+                            <span>Kjøretid</span><span>2 200 kr</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-total">
+                        <span>Total</span><span>2 200 kr</span>
+                    </div>
+                </div>
+
+                <!-- Right content panels -->
+                <div class="table-content">
+
+                    <!-- Kamp content -->
+                    <div data-content-wrapper="kamp">
+                        <div class="table-container" data-content-panel="kamp-kjøretid">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretime B automatisk</div>
+                                            <div class="content-item-description">Vi har 5 % studentrabatt på kjøretimer og CFI-DB medlemmer*</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">830 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretid ettermiddag/helg</div>
+                                            <div class="content-item-description">Ettermiddag etter 16:00, eller også i helgene</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">930 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Leie av bil til førerprøve</div>
+                                            <div class="content-item-description">Leie av bil til førerprøve</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">90 min</div>
+                                            <div class="content-item-price">2 490 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-container pricing-hidden" data-content-panel="kamp-kurs">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Trinnvurdering trinn 3</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">60 min</div>
+                                            <div class="content-item-price">1 110 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Planlegging og kjøring i et variert miljø</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">180 min</div>
+                                            <div class="content-item-price">3 690 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-container pricing-hidden" data-content-panel="kamp-annen">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Informasjonsmøte om øvelseskjøring</div>
+                                            <div class="content-item-description">Vi ønsker at du skal ha positive erfaringer med øvelseskjøring.</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">105 min</div>
+                                            <div class="content-item-price">0 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B content -->
+                    <div class="pricing-hidden" data-content-wrapper="b">
+                        <div class="table-container" data-content-panel="b-kjøretid">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretime B manuell</div>
+                                            <div class="content-item-description">Standard kjøretime med manuell girkasse</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">850 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-container pricing-hidden" data-content-panel="b-kurs">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Trinnvurdering trinn 2</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">60 min</div>
+                                            <div class="content-item-price">1 050 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TG / VÆRE / B96 content (placeholder) -->
+                    <div class="pricing-hidden" data-content-wrapper="tg">
+                        <div class="table-container" data-content-panel="tg-kjøretid">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretime TG</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">2 800 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-hidden" data-content-wrapper="vaere">
+                        <div class="table-container" data-content-panel="vaere-kjøretid">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretime VÆRE</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">3 100 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-hidden" data-content-wrapper="b96">
+                        <div class="table-container" data-content-panel="b96-kjøretid">
+                            <div class="pricing-panel-inner">
+                                <div class="content-item">
+                                    <div class="content-item-row">
+                                        <div class="content-item-left">
+                                            <div class="content-item-title">Kjøretime B96</div>
+                                        </div>
+                                        <div class="content-item-meta">
+                                            <div class="content-item-duration">45 min</div>
+                                            <div class="content-item-price">2 200 kr</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /.table-content -->
+            </div><!-- /.pricing-content-area -->
+        </div><!-- /.tabbed-section -->
+    </div><!-- /.pricing-container -->
+
+    <script>
+        const block = document.querySelector('[data-pricing-table]') || document.body;
+
+        document.querySelectorAll('[data-main-tab]').forEach(button => {
+            button.addEventListener('click', function () {
+                const tabId = this.getAttribute('data-main-tab');
+
+                document.querySelectorAll('[data-main-tab]').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
+
+                document.querySelectorAll('[data-sidebar-content]').forEach(s => s.classList.add('pricing-hidden'));
+                const sidebar = document.querySelector(`[data-sidebar-content="${tabId}"]`);
+                if (sidebar) {
+                    sidebar.classList.remove('pricing-hidden');
+                    sidebar.querySelectorAll('[data-sidebar-tab]').forEach((item, i) => {
+                        item.classList.toggle('is-active', i === 0);
+                    });
+                }
+
+                document.querySelectorAll('[data-content-wrapper]').forEach(w => w.classList.add('pricing-hidden'));
+                const wrapper = document.querySelector(`[data-content-wrapper="${tabId}"]`);
+                if (wrapper) {
+                    wrapper.classList.remove('pricing-hidden');
+                    wrapper.querySelectorAll('[data-content-panel]').forEach((p, i) => {
+                        p.classList.toggle('pricing-hidden', i !== 0);
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-sidebar-content]').forEach(sidebar => {
+            sidebar.addEventListener('click', function (e) {
+                const item = e.target.closest('[data-sidebar-tab]');
+                if (!item) return;
+                const mainTabId = sidebar.getAttribute('data-sidebar-content');
+                const sidebarTab = item.getAttribute('data-sidebar-tab');
+
+                sidebar.querySelectorAll('[data-sidebar-tab]').forEach(i => i.classList.remove('is-active'));
+                item.classList.add('is-active');
+
+                const wrapper = document.querySelector(`[data-content-wrapper="${mainTabId}"]`);
+                if (wrapper) {
+                    wrapper.querySelectorAll('[data-content-panel]').forEach(p => {
+                        const match = p.getAttribute('data-content-panel') === `${mainTabId}-${sidebarTab}`;
+                        p.classList.toggle('pricing-hidden', !match);
+                    });
+                }
+            });
+        });
+
+        // Init
+        document.querySelector('[data-main-tab]').click();
+    </script>
+</body>
+</html>

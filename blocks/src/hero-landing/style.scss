@@ -1,0 +1,35 @@
+/**
+ * style.scss — Hero Landing
+ * Contains only CSS that Tailwind cannot express.
+ * All colors via theme.json tokens — zero hardcoded hex.
+ */
+
+.wp-block-agent-theme-hero-landing {
+
+    // Responsive min-height on content wrapper
+    @media (max-width: 1024px) {
+        .hero-landing-content {
+            min-height: 560px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-landing-content {
+            min-height: 480px;
+            padding-top: 6rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-landing-content {
+            min-height: 420px;
+        }
+    }
+
+    // Reduced motion
+    @media (prefers-reduced-motion: reduce) {
+        a {
+            transition: none;
+        }
+    }
+}

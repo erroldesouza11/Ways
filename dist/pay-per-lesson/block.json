@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/pay-per-lesson",
+  "version": "1.0.0",
+  "title": "Prices – Pay Per Lesson",
+  "category": "ytf",
+  "icon": "editor-table",
+  "description": "Striped rates table with dark header. Rows fully editable.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "ENKELTPRISER"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Betal per time"
+    },
+    "col1Label": {
+      "type": "string",
+      "default": "Tjeneste"
+    },
+    "col2Label": {
+      "type": "string",
+      "default": "Varighet"
+    },
+    "col3Label": {
+      "type": "string",
+      "default": "Pris"
+    },
+    "rows": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "name": "Kjøretime",
+          "duration": "45 min",
+          "price": "850 kr"
+        },
+        {
+          "id": 2,
+          "name": "Kjøretime (kveld / helg)",
+          "duration": "45 min",
+          "price": "950 kr"
+        },
+        {
+          "id": 3,
+          "name": "Trafikalt grunnkurs",
+          "duration": "17 timer",
+          "price": "2 100 kr"
+        },
+        {
+          "id": 4,
+          "name": "Førstehjelpskurs",
+          "duration": "5 timer",
+          "price": "1 200 kr"
+        },
+        {
+          "id": 5,
+          "name": "Mørkekjøring",
+          "duration": "2 timer",
+          "price": "2 000 kr"
+        },
+        {
+          "id": 6,
+          "name": "Sikkerhetskurs på bane",
+          "duration": "4 timer",
+          "price": "2 800 kr"
+        },
+        {
+          "id": 7,
+          "name": "Sikkerhetskurs på vei",
+          "duration": "4 timer",
+          "price": "2 800 kr"
+        },
+        {
+          "id": 8,
+          "name": "Leie av bil til førerprøve",
+          "duration": "90 min",
+          "price": "950 kr"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

@@ -1,0 +1,64 @@
+/**
+ * style.scss — student-testimonials
+ * Matches Figma node 1:930.
+ * Card widths are set dynamically by view.js — no fixed px here.
+ * All theme.json colors via var(--wp--preset--color--*).
+ */
+
+.wp-block-agent-theme-student-testimonials {
+
+    // ─── Block-scoped design tokens ──────────────────────────────────────────
+    --st-section-bg: rgba(229, 229, 219, 1);
+
+    // ─── Section background ───────────────────────────────────────────────────
+    section {
+        background-color: var(--st-section-bg);
+    }
+
+    // ─── Nav arrow buttons ────────────────────────────────────────────────────
+    .testimonials-prev,
+    .testimonials-next {
+        &:hover:not(:disabled) {
+            border-color: var(--wp--preset--color--text-dark);
+            color: var(--wp--preset--color--text-dark);
+        }
+
+        &:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--text-dark);
+            outline-offset: 2px;
+        }
+    }
+
+    // ─── Slider outer: clips overflow ────────────────────────────────────────
+
+    // ─── Track: JS sets transform, CSS owns transition + gap ─────────────────
+    .testimonials-track {
+        display: flex;
+        gap: 20px;
+        will-change: transform;
+        // transition is toggled by JS (animate vs instant on resize)
+    }
+
+    // ─── Cards: JS sets width dynamically ────────────────────────────────────
+    .testimonial-card {
+        flex-shrink: 0;
+        min-height: 240px;
+        box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.06);
+        // width set by JS via inline style
+    }
+
+    // ─── Responsive section padding — handled by Tailwind classes on section ──
+    @media (max-width: 768px) {
+        // Stack header row (title + arrows) vertically on mobile
+        [data-testimonials-header] {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+    }
+}

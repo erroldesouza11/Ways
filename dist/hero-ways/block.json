@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/hero-ways",
+  "version": "1.0.0",
+  "title": "Hero Ways",
+  "category": "ytf",
+  "icon": "cover-image",
+  "description": "Hero section with text content and background image for Ways Trafikkskole",
+  "textdomain": "agent-theme",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "OM"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Din betrodde kjøreskole på Lillehammer"
+    },
+    "description": {
+      "type": "string",
+      "default": "På Vågås Trafikkskole hjelper vi elevene til å bli trygge, trygge sjåfører uten stress. Med base i Lillehammer tilbyr vi opplæring av høy kvalitet i både manuelle og automatiske biler, tilpasset ditt tempo og behov. Våre sertifiserte instruktører fokuserer på ferdigheter i den virkelige verden, klar kommunikasjon og et avslappet, støttende læringsmiljø."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Om Way Trafikkskole"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "default": ""
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "Way Trafikkskole driving school"
+    },
+    "watermarkUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

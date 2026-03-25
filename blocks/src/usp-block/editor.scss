@@ -1,0 +1,40 @@
+/**
+ * Editor-only styles for USP Block
+ */
+
+.usp-block-editor {
+    .usp-preview {
+        min-height: 400px;
+        
+        .usp-item {
+            cursor: pointer;
+            
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+        
+        .absolute.inset-0.opacity-10 {
+            pointer-events: none;
+        }
+    }
+}
+
+// Inspector controls styling
+.components-panel__body {
+    .components-base-control {
+        margin-bottom: 16px;
+        
+        .components-color-palette {
+            margin-top: 8px;
+        }
+    }
+    
+    .components-select-control__input {
+        min-height: 36px;
+    }
+    
+    .components-toggle-control {
+        margin-bottom: 16px;
+    }
+}

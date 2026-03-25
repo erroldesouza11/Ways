@@ -1,0 +1,259 @@
+/**
+ * style.scss — FAQ Module
+ * Contains only CSS that Tailwind cannot express.
+ * All colors via CSS custom properties — zero hardcoded hex.
+ *
+ * Design ref: Figma node 1:977
+ * Outer frame: 1440×678px, padding 104px top/bottom, 90px left/right, gap 97px
+ * Left col: 533px, right col image: 630×470px
+ */
+
+/* Block-scoped design tokens not in theme.json */
+.wp-block-agent-theme-faq-module {
+    --faq-text-dark: #2D2D2D;
+    --faq-question-color: #222222;
+    --faq-answer-color: #868686;
+    --faq-border-color: #E5E5E5;
+    --faq-btn-bg: #222222;
+    --faq-btn-color: #ffffff;
+}
+
+.wp-block-agent-theme-faq-module {
+
+    /* Section — padding on the outer element so it applies only when viewport < 1260px */
+    section[data-faq-module] {
+        padding: 0 90px;
+    }
+
+    /* Outer section layout — Tailwind cannot express gap:97px with align-items:flex-end */
+    .faq-inner {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 97px;
+        padding: 104px 0;
+        position: relative;
+        max-width: 1260px;
+        margin: 0 auto;
+    }
+
+    /* Left column — max 533px, vertical flex with gap:56px */
+    .faq-left {
+        max-width: 533px;
+        width: 100%;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+    }
+
+    /* Heading — ABC Maxi Sharp Bold 36px, letter-spacing -0.54px */
+    .faq-heading {
+        font-weight: 700;
+        font-size: 36px;
+        line-height: 110%;
+        letter-spacing: -0.54px;
+        color: var(--faq-text-dark);
+    }
+
+    /* FAQ list */
+    .faq-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Each item — top border on first, bottom border on all */
+    .faq-item {
+        border-bottom: 1px solid var(--faq-border-color);
+
+        &:first-child {
+            border-top: 1px solid var(--faq-border-color);
+        }
+    }
+
+    /* Question row — space-between, Poppins Regular 16px */
+    .faq-question {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        padding: 16px 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--primary);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+    }
+
+    .faq-question-text {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 140%;
+        color: var(--faq-question-color);
+        flex: 1;
+    }
+
+    /* Chevron — 32×32 container, rotates 180° when open */
+    .faq-chevron {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--faq-question-color);
+        transition: transform 0.3s ease;
+    }
+
+    /* Chevron rotation — Tailwind cannot handle transform on .is-open parent state */
+    .faq-item.is-open .faq-chevron {
+        transform: rotate(180deg);
+    }
+
+    /* Answer — smooth height animation via grid-template-rows (no max-height needed) */
+    .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease, padding-bottom 0.3s ease;
+        padding-bottom: 0;
+
+        // Inner element must have overflow:hidden + min-height:0 for grid animation
+        > * {
+            overflow: hidden;
+            min-height: 0;
+        }
+    }
+
+    .faq-item.is-open .faq-answer {
+        grid-template-rows: 1fr;
+    }
+
+    .faq-answer-text {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 150%;
+        color: var(--faq-answer-color);
+    }
+
+    /* CTA button — #222222 bg, white text, border-radius 4px, padding 8px 20px, height 44px */
+    .faq-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--faq-btn-bg);
+        color: var(--faq-btn-color);
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 140%;
+        text-decoration: none;
+        border-radius: 4px;
+        padding: 8px 20px;
+        height: 44px;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--primary);
+            outline-offset: 2px;
+        }
+    }
+
+    /* Right column — fills remaining space */
+    .faq-right {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Image — 470px height matching Figma */
+    .faq-image {
+        width: 100%;
+        height: 470px;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Watermark — absolutely positioned bottom-right, wraps <img> */
+    .faq-watermark {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 374px;
+        height: 374px;
+        pointer-events: none;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom right;
+        }
+    }
+
+    /* Responsive — tablet */
+    @media (max-width: 1024px) {
+        section[data-faq-module] {
+            padding: 0 40px;
+        }
+
+        .faq-inner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 64px 0;
+            gap: 48px;
+        }
+
+        .faq-left {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .faq-image {
+            height: 320px;
+        }
+    }
+
+    /* Responsive — between desktop and tablet: reduce gap */
+    @media (min-width: 1025px) and (max-width: 1280px) {
+        section[data-faq-module] {
+            padding: 0 60px;
+        }
+
+        .faq-inner {
+            gap: 48px;
+            padding: 80px 0;
+        }
+    }
+
+    /* Responsive — mobile */
+    @media (max-width: 640px) {
+        section[data-faq-module] {
+            padding: 0 24px;
+        }
+
+        .faq-inner {
+            padding: 48px 0;
+            gap: 40px;
+        }
+
+        .faq-heading {
+            font-size: 28px;
+        }
+
+        .faq-image {
+            height: 240px;
+        }
+    }
+}

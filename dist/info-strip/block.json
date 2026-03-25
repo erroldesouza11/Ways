@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/info-strip",
+  "version": "1.0.0",
+  "title": "Contact – Info Strip",
+  "category": "ytf",
+  "icon": "align-wide",
+  "description": "Full-width beige 3-column strip with icon, title and description per column.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "strips": {
+      "type": "array",
+      "default": [
+        { "id": 1, "icon": "message-circle", "title": "Gratis introduksjonsmøte",  "description": "Bestill et uforpliktende introduksjonsmøte for å diskutere dine behov over en kopp kaffe." },
+        { "id": 2, "icon": "languages",      "title": "Norsk og engelsk",           "description": "Vi tilbyr kjøretimer og kurs på både norsk og engelsk." },
+        { "id": 3, "icon": "shield-check",   "title": "5 % studentrabatt",          "description": "Studenter og LFH-09-medlemmer får 5 % rabatt på alle kjøretimer." }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css"
+}

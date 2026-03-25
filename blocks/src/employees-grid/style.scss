@@ -1,0 +1,228 @@
+/**
+ * style.scss — employees-grid
+ * CSS that Tailwind cannot express: object-fit, nth-child, pseudo-elements, box-shadow.
+ */
+
+.wp-block-agent-theme-employees-grid {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    // ── Consistent inner wrapper ─────────────────────────────────────────────
+
+    .eg-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Section header ───────────────────────────────────────────────────────
+
+    .eg-header {
+        display: flex;
+        justify-content: space-between;
+        // align-items: end is not expressible as a Tailwind token-safe class
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .eg-header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 500px;
+        flex-shrink: 0;
+    }
+
+    .eg-eyebrow {
+        display: block;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        text-transform: uppercase;
+    }
+
+    .eg-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .eg-header-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+        max-width: 420px;
+        margin: 0;
+    }
+
+    // ── 3-column grid ────────────────────────────────────────────────────────
+
+    .eg-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    // ── Employee card ────────────────────────────────────────────────────────
+
+    .eg-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    // ── Photo ────────────────────────────────────────────────────────────────
+
+    .eg-card-photo {
+        // Fixed height matching Figma spec; object-fit requires direct CSS
+        height: 340px;
+        overflow: hidden;
+        background: var(--wp--preset--color--beige-light);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    .eg-card:hover .eg-card-photo img {
+        transform: scale(1.03);
+    }
+
+    .eg-photo-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--wp--preset--color--beige-light);
+    }
+
+    // Editor-only upload prompt — hidden on frontend
+    .eg-card-photo--empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 2px dashed var(--wp--preset--color--grey-light);
+    }
+
+    .eg-photo-prompt {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    // ── Card info ────────────────────────────────────────────────────────────
+
+    .eg-card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 24px;
+    }
+
+    .eg-emp-name {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.5rem;
+        font-weight: 700;
+        // letter-spacing value derived from Figma (-0.36px at 24px = -0.015em)
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .eg-emp-role {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--orange-accent);
+        margin: 0;
+    }
+
+    .eg-emp-bio {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ── Details row (car + phone) ─────────────────────────────────────────────
+
+    .eg-emp-details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    .eg-detail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .eg-detail-icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        // Icon color slightly lighter than text-gray to match Figma #868686
+        color: var(--wp--preset--color--grey);
+    }
+
+    .eg-detail-text {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .eg-inner {
+            padding: 64px 24px;
+        }
+
+        .eg-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .eg-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .eg-inner {
+            padding: 48px 16px;
+        }
+
+        .eg-heading {
+            font-size: 1.75rem;
+        }
+
+        .eg-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .eg-card-photo {
+            height: 280px;
+        }
+    }
+}

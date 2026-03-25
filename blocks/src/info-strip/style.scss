@@ -1,0 +1,91 @@
+/**
+ * style.scss — info-strip
+ * Full-width beige strip, equal-width columns with vertical dividers between them.
+ * Layout uses flex-direction:column + align-items:center (vertical centred stack)
+ * which cannot be expressed cleanly in Tailwind when combined with the :last-child
+ * border logic driven by JSX class names.
+ */
+
+.wp-block-agent-theme-info-strip {
+    width: 100%;
+    background: var(--wp--preset--color--beige-light);
+
+    .is-inner {
+        // Full-width — no max-width constraint, design is edge-to-edge
+        display: flex;
+        align-items: stretch;
+    }
+
+    // ── Column ────────────────────────────────────────────────────────────────
+
+    .is-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;  // icon → title → desc stacked vertically
+        align-items: center;     // horizontally centred per design
+        gap: 8px;                // design gap:8 between all children
+        padding: 48px 40px;      // design padding:[48,40]
+        text-align: center;
+    }
+
+    // Right border on all-but-last column creates dividers between every pair
+    .is-col--bordered {
+        border-right: 1px solid var(--wp--preset--color--grey-light);
+    }
+
+    // ── Icon ─────────────────────────────────────────────────────────────────
+
+    .is-icon {
+        color: var(--wp--preset--color--orange-accent);
+
+        svg {
+            display: block;
+            width: 28px;   // design: 28×28
+            height: 28px;
+        }
+    }
+
+    // ── Text stack ───────────────────────────────────────────────────────────
+
+    .is-texts {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;   // design gap:8 between title and desc
+    }
+
+    .is-title {
+        font-family: var(--wp--preset--font-family--poppins);  // design: Poppins
+        font-size: 1rem;       // design: 16px
+        font-weight: 600;      // design: fontWeight 600
+        line-height: 1.2;
+        color: var(--wp--preset--color--text-dark);
+    }
+
+    .is-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;   // design: 14px
+        font-weight: 400;
+        line-height: 1.5;      // design: lineHeight 1.5
+        color: var(--wp--preset--color--text-gray);
+        max-width: 220px;      // design: fixed width 220px on desc text
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 768px) {
+        .is-inner {
+            flex-direction: column;
+        }
+
+        .is-col {
+            padding: 32px 40px;
+        }
+
+        // Swap vertical dividers for horizontal when stacked
+        .is-col--bordered {
+            border-right: none;
+            border-bottom: 1px solid var(--wp--preset--color--grey-light);
+        }
+    }
+}

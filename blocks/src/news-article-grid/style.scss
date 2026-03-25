@@ -1,0 +1,231 @@
+/**
+ * style.scss — news-article-grid
+ * Figma: Article Grid from News Page — 3-col × 2-row, gap 32px, card h:200px image
+ * All theme.json colors via var(--wp--preset--color--*).
+ */
+
+.wp-block-agent-theme-news-article-grid {
+
+    // ─── Block tokens ─────────────────────────────────────────────────────────
+    --nag-tag-bg:      #FFF5EB; // light orange pill bg — no theme token
+    --nag-date-color:  #AFAFAF; // light gray date — no theme token
+    --nag-card-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.10);
+
+    // ─── Section wrapper ─────────────────────────────────────────────────────
+    .nag-section {
+        width: 100%;
+        background-color: var(--wp--preset--color--white);
+        padding: 0 90px;
+    }
+
+    .nag-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 0 0 96px;
+    }
+
+    // ─── 3-column grid ────────────────────────────────────────────────────────
+    // CSS Grid with gap 32px — maps to Figma's row1/row2 structure
+    .nag-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+
+    // ─── Card ─────────────────────────────────────────────────────────────────
+    .nag-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--wp--preset--color--white);
+        box-shadow: var(--nag-card-shadow);
+        overflow: hidden;
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.14);
+            .nag-card-title { color: var(--wp--preset--color--orange-accent); }
+        }
+    }
+
+    // ─── Card image ──────────────────────────────────────────────────────────
+    .nag-card-image-link { display: block; text-decoration: none; }
+
+    .nag-card-image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background-color: var(--wp--preset--color--off-white);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    .nag-card:hover .nag-card-image img { transform: scale(1.04); }
+
+    .nag-card-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: var(--wp--preset--color--off-white);
+    }
+
+    // ─── Card body ───────────────────────────────────────────────────────────
+    .nag-card-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+    }
+
+    // ─── Meta row ────────────────────────────────────────────────────────────
+    .nag-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nag-tag {
+        background-color: var(--nag-tag-bg);
+        color: var(--wp--preset--color--orange-accent);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+    .nag-date {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--nag-date-color);
+        white-space: nowrap;
+    }
+
+    // ─── Card title ──────────────────────────────────────────────────────────
+    // Stretched-link: ::after covers card so any click goes to title <a>
+    .nag-card-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+        transition: color 0.2s ease;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+        }
+    }
+
+    // ─── Excerpt ─────────────────────────────────────────────────────────────
+    .nag-card-excerpt {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    // ─── Load-more sentinel + spinner ─────────────────────────────────────────
+    // sentinel is an invisible 1px div watched by IntersectionObserver
+    .nag-load-sentinel {
+        height: 1px;
+        margin-top: 48px;
+    }
+
+    .nag-load-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 0 16px;
+    }
+
+    .nag-loading-text {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--wp--preset--color--text-gray);
+    }
+
+    // Spinner — CSS animation; Tailwind cannot define @keyframes
+    @keyframes nag-spin { to { transform: rotate(360deg); } }
+
+    .nag-spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--wp--preset--color--grey-light);
+        border-top-color: var(--wp--preset--color--orange-accent);
+        border-radius: 50%;
+        animation: nag-spin 0.7s linear infinite;
+        display: none; // shown by JS during fetch
+    }
+
+    // ─── Editor preview ──────────────────────────────────────────────────────
+    .nag-editor-preview {
+        padding: 32px;
+        background-color: var(--wp--preset--color--off-white);
+        border: 2px dashed var(--wp--preset--color--grey-light);
+        border-radius: 4px;
+    }
+
+    .nag-editor-label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        margin: 0 0 6px;
+    }
+
+    .nag-editor-meta {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ─── Responsive ──────────────────────────────────────────────────────────
+    @media (max-width: 1200px) {
+        .nag-section { padding: 0 40px; }
+        .nag-inner   { padding: 0 0 64px; }
+    }
+
+    @media (max-width: 1024px) {
+        .nag-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    }
+
+    @media (max-width: 768px) {
+        .nag-section { padding: 0 20px; }
+        .nag-inner   { padding: 0 0 48px; }
+        .nag-grid    { grid-template-columns: 1fr; }
+    }
+}

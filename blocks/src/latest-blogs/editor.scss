@@ -1,0 +1,51 @@
+/**
+ * Editor-only styles for Latest Blogs
+ */
+
+.latest-blogs-editor {
+    .latest-blogs-preview {
+        min-height: 400px;
+        
+        .blog-card {
+            cursor: pointer;
+            
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+        
+        .line-clamp-2,
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .line-clamp-2 {
+            -webkit-line-clamp: 2;
+        }
+        
+        .line-clamp-3 {
+            -webkit-line-clamp: 3;
+        }
+    }
+}
+
+// Inspector controls styling
+.components-panel__body {
+    .components-base-control {
+        margin-bottom: 16px;
+    }
+    
+    .components-range-control {
+        margin-bottom: 16px;
+    }
+    
+    .components-toggle-control {
+        margin-bottom: 16px;
+    }
+    
+    .components-checkbox-control {
+        margin-bottom: 8px;
+    }
+}

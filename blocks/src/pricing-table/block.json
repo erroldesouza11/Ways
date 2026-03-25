@@ -1,0 +1,281 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/pricing-table",
+  "version": "1.0.0",
+  "title": "Pricing Table",
+  "category": "ytf",
+  "icon": "table-row-after",
+  "description": "A comprehensive pricing table with nested tabs and detailed pricing sections.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "mainTitle": {
+      "type": "string",
+      "default": "Rimelige planer og pakker for hver sjåfør"
+    },
+    "mainTabs": {
+      "type": "array",
+      "default": [
+        {
+          "id": "kamp",
+          "title": "Kamp",
+          "active": true
+        },
+        {
+          "id": "b",
+          "title": "B",
+          "active": false
+        },
+        {
+          "id": "tg",
+          "title": "TG",
+          "active": false
+        },
+        {
+          "id": "vaere",
+          "title": "VÆRE",
+          "active": false
+        },
+        {
+          "id": "b96",
+          "title": "B96",
+          "active": false
+        }
+      ]
+    },
+    "sidebarItems": {
+      "type": "object",
+      "default": {
+        "kamp": [
+          { "id": 1, "title": "Kjøretid", "price": "4250 kr" },
+          { "id": 2, "title": "Kurs", "price": "4600 kr" },
+          { "id": 3, "title": "Annen", "price": "1540 kr" }
+        ],
+        "b": [
+          { "id": 1, "title": "Kjøretid", "price": "3500 kr" },
+          { "id": 2, "title": "Kurs", "price": "3800 kr" },
+          { "id": 3, "title": "Annen", "price": "1200 kr" }
+        ],
+        "tg": [
+          { "id": 1, "title": "Kjøretid", "price": "5000 kr" },
+          { "id": 2, "title": "Kurs", "price": "5200 kr" },
+          { "id": 3, "title": "Annen", "price": "1800 kr" }
+        ],
+        "vaere": [
+          { "id": 1, "title": "Kjøretid", "price": "4800 kr" },
+          { "id": 2, "title": "Kurs", "price": "4900 kr" },
+          { "id": 3, "title": "Annen", "price": "1600 kr" }
+        ],
+        "b96": [
+          { "id": 1, "title": "Kjøretid", "price": "3200 kr" },
+          { "id": 2, "title": "Kurs", "price": "3400 kr" },
+          { "id": 3, "title": "Annen", "price": "1100 kr" }
+        ]
+      }
+    },
+    "sidebarTotals": {
+      "type": "object",
+      "default": {
+        "kamp": "10.390 kr",
+        "b": "8.500 kr",
+        "tg": "12.000 kr",
+        "vaere": "11.300 kr",
+        "b96": "7.700 kr"
+      }
+    },
+    "contentData": {
+      "type": "object",
+      "default": {
+        "kamp": {
+          "kjøretid": [
+            {
+              "id": 1,
+              "service": "Kjøretime B automatisk",
+              "description": "Vi har 5 % studentrabatt på kjøretimer og CFI-DB medlemmer*",
+              "duration": "45 min",
+              "price": "830 kr"
+            },
+            {
+              "id": 2,
+              "service": "Trinnvurdering trinn 3",
+              "description": "",
+              "duration": "60 min",
+              "price": "1.110 kr"
+            },
+            {
+              "id": 3,
+              "service": "Kjøretid ettermiddag/helg",
+              "description": "Ettermiddag etter 16:00, eller også i helgene (vi kjører ikke i helgene)",
+              "duration": "45 min",
+              "price": "930 kr"
+            },
+            {
+              "id": 4,
+              "service": "Kjøring i et motorveimiljø",
+              "description": "Ettermiddag etter 16:00, eller også i helgene (vi kjører ikke i helgene)",
+              "duration": "225 min",
+              "price": "4690 kr"
+            },
+            {
+              "id": 5,
+              "service": "Planlegging og kjøring i et variert miljø",
+              "description": "",
+              "duration": "180 min",
+              "price": "3690 kr"
+            },
+            {
+              "id": 6,
+              "service": "Informasjonsmøte om øvelseskjøring",
+              "description": "Vi ønsker at du skal ha positive erfaringer med øvelseskjøring. Vi vil ta for oss temaer som regler under øvelseskjøring, tips og hvordan etablere et godt samarbeid.",
+              "duration": "105 min",
+              "price": "0 kr"
+            }
+          ],
+          "kurs": [
+            {
+              "id": 1,
+              "service": "Teorikurs",
+              "description": "Grunnleggende teorikurs",
+              "duration": "120 min",
+              "price": "1.500 kr"
+            }
+          ],
+          "annen": [
+            {
+              "id": 1,
+              "service": "Annet tjeneste",
+              "description": "Diverse andre tjenester",
+              "duration": "60 min",
+              "price": "800 kr"
+            }
+          ]
+        },
+        "b": {
+          "kjøretid": [
+            {
+              "id": 1,
+              "service": "Kjøretime B manuell",
+              "description": "Standard kjøretime med manuell girkasse",
+              "duration": "45 min",
+              "price": "850 kr"
+            }
+          ],
+          "kurs": [
+            {
+              "id": 1,
+              "service": "Trinnvurdering trinn 2",
+              "description": "",
+              "duration": "60 min",
+              "price": "1.050 kr"
+            }
+          ],
+          "annen": [
+            {
+              "id": 1,
+              "service": "Teoriprøve B",
+              "description": "Teoretisk prøve for B-sertifikat",
+              "duration": "30 min",
+              "price": "600 kr"
+            }
+          ]
+        },
+        "tg": {
+          "kjøretid": [
+            {
+              "id": 1,
+              "service": "TG kjøretime",
+              "description": "Kjøretime for tungbil",
+              "duration": "60 min",
+              "price": "1.200 kr"
+            }
+          ],
+          "kurs": [
+            {
+              "id": 1,
+              "service": "TG teorikurs",
+              "description": "Teoretisk kurs for tungbil",
+              "duration": "120 min",
+              "price": "1.500 kr"
+            }
+          ],
+          "annen": [
+            {
+              "id": 1,
+              "service": "TG sikkerhetskurs",
+              "description": "Obligatorisk sikkerhetskurs",
+              "duration": "90 min",
+              "price": "800 kr"
+            }
+          ]
+        },
+        "vaere": {
+          "kjøretid": [
+            {
+              "id": 1,
+              "service": "VÆRE kjøretime",
+              "description": "Spesiell kjøretime",
+              "duration": "45 min",
+              "price": "950 kr"
+            }
+          ],
+          "kurs": [
+            {
+              "id": 1,
+              "service": "VÆRE teorikurs",
+              "description": "Teoretisk forberedelse",
+              "duration": "90 min",
+              "price": "1.100 kr"
+            }
+          ],
+          "annen": [
+            {
+              "id": 1,
+              "service": "VÆRE praktisk test",
+              "description": "Praktisk evaluering",
+              "duration": "60 min",
+              "price": "750 kr"
+            }
+          ]
+        },
+        "b96": {
+          "kjøretid": [
+            {
+              "id": 1,
+              "service": "B96 kjøretime",
+              "description": "Kjøretime med tilhenger",
+              "duration": "45 min",
+              "price": "900 kr"
+            }
+          ],
+          "kurs": [
+            {
+              "id": 1,
+              "service": "B96 teorikurs",
+              "description": "Teori om tilhengerkjøring",
+              "duration": "60 min",
+              "price": "800 kr"
+            }
+          ],
+          "annen": [
+            {
+              "id": 1,
+              "service": "B96 praktisk prøve",
+              "description": "Praktisk prøve med tilhenger",
+              "duration": "75 min",
+              "price": "1.200 kr"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

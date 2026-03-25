@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/faq-module",
+  "version": "1.0.0",
+  "title": "FAQ Module",
+  "category": "ytf",
+  "icon": "editor-help",
+  "description": "Display frequently asked questions in an accordion format with image.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "Ofte stilte spørsmål"
+    },
+    "faqItems": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "question": "Hva skjer i min første kjøretime?",
+          "answer": "Vi starter med en trinn-for-trinn guide til en av de viktigste – og mest spennende – delene av sjåføropplæringen din: trafikkregler.",
+          "isOpen": true
+        },
+        {
+          "id": 2,
+          "question": "Hvor lenge varer en typisk kjøretime?",
+          "answer": "En standard kjøretime varer i 45 minutter. Dette gir deg nok tid til å lære og øve på nye ferdigheter uten å bli overveldet.",
+          "isOpen": false
+        },
+        {
+          "id": 3,
+          "question": "Tilbyr du bak-rattet trening for nybegynnere?",
+          "answer": "Ja, vi tilbyr omfattende bak-rattet trening spesielt designet for nybegynnere. Våre instruktører er tålmodige og erfarne.",
+          "isOpen": false
+        },
+        {
+          "id": 4,
+          "question": "Er instruktørene dine sertifiserte og erfarne?",
+          "answer": "Alle våre instruktører er fullt sertifiserte og har mange års erfaring med kjøreopplæring. De gjennomgår regelmessig oppdateringskurs.",
+          "isOpen": false
+        }
+      ]
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Se alle vanlige spørsmål"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "sideImage": {
+      "type": "string",
+      "default": ""
+    },
+    "sideImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "sideImageAlt": {
+      "type": "string",
+      "default": "Person driving a car"
+    },
+    "watermarkUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/how-it-works",
+  "version": "1.0.0",
+  "title": "How It Works",
+  "category": "ytf",
+  "icon": "list-view",
+  "description": "Three-step visual process section with icon circles, step labels, titles and descriptions.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "SLIK FUNGERER DET"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Tre enkle steg"
+    },
+    "steps": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "icon": "credit-card",
+          "stepLabel": "Steg 1",
+          "title": "Velg beløp",
+          "description": "Velg blant våre gavekortbeløp, fra 1 500 kr til 5 000 kr."
+        },
+        {
+          "id": 2,
+          "icon": "heart",
+          "stepLabel": "Steg 2",
+          "title": "Personliggjør",
+          "description": "Legg til en personlig melding og velg leveringsdato for mottakeren."
+        },
+        {
+          "id": 3,
+          "icon": "gift",
+          "stepLabel": "Steg 3",
+          "title": "Gi det bort",
+          "description": "Gavekortet leveres digitalt via e-post – raskt og enkelt."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

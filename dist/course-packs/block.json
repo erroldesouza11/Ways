@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/course-packs",
+  "version": "1.0.0",
+  "title": "Prices – Course Packs",
+  "category": "ytf",
+  "icon": "grid-view",
+  "description": "3-column pricing cards with feature lists. Fully customizable.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "PAKKER"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Kurspakker"
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "Spar penger ved å velge en pakke. Alle pakker inkluderer obligatoriske kurs og kan suppleres med ekstra kjøretimer etter behov."
+    },
+    "packs": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "badge": "Klasse B",
+          "isFeatured": false,
+          "featuredLabel": "",
+          "name": "Startpakke",
+          "description": "Det grunnleggende for nye sjåfører. Inkluderer de obligatoriske kursene for å komme i gang.",
+          "priceAmount": "8,900",
+          "priceFrom": false,
+          "items": [
+            "Trafikalt grunnkurs (17 timer)",
+            "Førstehjelpskurs",
+            "Mørkekjøring (2 økter)"
+          ],
+          "ctaText": "Velg Startpakke",
+          "ctaUrl": "#"
+        },
+        {
+          "id": 2,
+          "badge": "Mest populær",
+          "isFeatured": true,
+          "featuredLabel": "Mest populær",
+          "name": "Komplett pakke",
+          "description": "Alt du trenger for klasse B-førerkortet i én omfattende pakke.",
+          "priceAmount": "19,500",
+          "priceFrom": false,
+          "items": [
+            "Trafikalt grunnkurs (17 timer)",
+            "Førstehjelp + mørkekjøring",
+            "Sikkerhetskurs på bane",
+            "Sikkerhetskurs på vei",
+            "Alle obligatoriske vurderinger (trinn 2 og 3)",
+            "Leie av bil til førerprøve (90 min)"
+          ],
+          "ctaText": "Velg Komplett",
+          "ctaUrl": "#"
+        },
+        {
+          "id": 3,
+          "badge": "Klasse BE / B96",
+          "isFeatured": false,
+          "featuredLabel": "",
+          "name": "Tilhengerpakke",
+          "description": "Alt for tilhengerførerkortet. Velg BE eller B96 etter dine behov.",
+          "priceAmount": "6,450",
+          "priceFrom": true,
+          "items": [
+            "Obligatoriske opplæringstimer (7+ timer)",
+            "Sikkerhetskurs på vei",
+            "Lastsikringskurs",
+            "Leie av bil til førerprøve (kun BE)"
+          ],
+          "ctaText": "Velg Tilhenger",
+          "ctaUrl": "#"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

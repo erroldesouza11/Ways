@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/usp-block",
+  "version": "1.0.0",
+  "title": "USP Block",
+  "category": "ytf",
+  "icon": "star-filled",
+  "description": "Display unique selling points with icons in a horizontal layout.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "mainHeading": {
+      "type": "string",
+      "default": "Din betrodde kjøreskole på Lillehammer"
+    },
+    "subHeading": {
+      "type": "string",
+      "default": "Våre sertifiserte instruktører blander ekspertise med en avslappet tilnærming – enten du lærer automatisk eller manuelt."
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Bestill din første økt"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "uspItems": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "title": "90 % av elevene våre består førprøven på første forsøk",
+          "iconImage": "",
+          "iconImageId": 0,
+          "iconAlt": ""
+        },
+        {
+          "id": 2,
+          "title": "Lokale kjøreruter skreddersydd for Lillehammer",
+          "iconImage": "",
+          "iconImageId": 0,
+          "iconAlt": ""
+        },
+        {
+          "id": 3,
+          "title": "All undervisning på norsk og engelsk",
+          "iconImage": "",
+          "iconImageId": 0,
+          "iconAlt": ""
+        },
+        {
+          "id": 4,
+          "title": "Trafikkforum-sertifisert og myndighetsgodkjent",
+          "iconImage": "",
+          "iconImageId": 0,
+          "iconAlt": ""
+        }
+      ]
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#EA580C"
+    },
+    "backgroundPattern": {
+      "type": "boolean",
+      "default": true
+    },
+    "watermarkUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

@@ -1,0 +1,163 @@
+// ── Post Sidebar Block ───────────────────────────────────────────────────────
+
+.psb-block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+// Editor placeholder
+.psb-editor-placeholder {
+    border: 2px dashed var(--wp--preset--color--grey-light);
+    border-radius: 8px;
+    padding: 24px;
+}
+.psb-editor-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--wp--preset--color--text-gray);
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 14px;
+    .dashicons { font-size: 24px; width: 24px; height: 24px; }
+    p { margin: 0; }
+}
+
+// ── Shared widget shell ──────────────────────────────────────────────────────
+.psb-widget {
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.psb-widget-title {
+    font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--wp--preset--color--text-dark);
+    line-height: 1.2;
+    margin: 0;
+}
+
+// ── Popular Articles ─────────────────────────────────────────────────────────
+.psb-popular {
+    background: var(--wp--preset--color--beige-light);
+}
+
+.psb-popular-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.psb-popular-item {
+    margin: 0;
+}
+
+.psb-popular-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    &:hover { opacity: 0.75; }
+}
+
+.psb-popular-thumb {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.psb-popular-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    background: var(--wp--preset--color--grey-light);
+}
+
+.psb-popular-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.psb-popular-title {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wp--preset--color--text-dark);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.psb-popular-date {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--wp--preset--color--text-gray);
+    line-height: 1.4;
+}
+
+// ── Categories ───────────────────────────────────────────────────────────────
+.psb-categories {
+    background: var(--wp--preset--color--white);
+    border: 1px solid var(--wp--preset--color--grey-light);
+    gap: 16px;
+}
+
+.psb-cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.psb-cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--wp--preset--color--grey-light);
+    margin: 0;
+
+    &:last-child { border-bottom: none; }
+}
+
+.psb-cat-name {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--wp--preset--color--text-dark);
+    text-decoration: none;
+    transition: color 0.15s ease;
+    &:hover { color: var(--wp--preset--color--orange-accent); }
+}
+
+.psb-cat-count {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wp--preset--color--orange-accent);
+}

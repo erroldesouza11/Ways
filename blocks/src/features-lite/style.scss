@@ -1,0 +1,82 @@
+/**
+ * style.scss — features-lite
+ * 3-col card grid; peach-light card background (theme token); icon sizing.
+ */
+
+.wp-block-agent-theme-features-lite {
+    width: 100%;
+    background: var(--wp--preset--color--white);
+
+    .fl-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+    }
+
+    // ── Grid ─────────────────────────────────────────────────────────────────
+
+    .fl-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    // ── Card ─────────────────────────────────────────────────────────────────
+
+    .fl-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 32px;
+        border-radius: 8px;
+        background: var(--wp--preset--color--peach-light);
+    }
+
+    // ── Icon ─────────────────────────────────────────────────────────────────
+
+    .fl-icon {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        color: var(--wp--preset--color--orange-accent);
+        // SVG is 28×28 — flex-shrink prevents squish
+        flex-shrink: 0;
+
+        svg {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    // ── Text ─────────────────────────────────────────────────────────────────
+
+    .fl-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .fl-desc {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ── Responsive ───────────────────────────────────────────────────────────
+
+    @media (max-width: 1024px) {
+        .fl-inner { padding: 64px 24px; }
+        .fl-grid  { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+        .fl-inner { padding: 48px 16px; }
+        .fl-grid  { grid-template-columns: 1fr; }
+    }
+}

@@ -1,0 +1,248 @@
+/**
+ * Footer styles — Figma node 1:1016
+ * Dark bg, 2-col layout: contact info left, contact form right
+ * max-width 1260px — padding on outer element, NOT inside max-width
+ * All colors via CSS custom properties — zero hardcoded hex where token exists.
+ */
+
+// ── Footer body ────────────────────────────────────────────────────────────────
+
+.site-footer {
+    background-color: #1E1E1E; // Figma: dark near-black bg
+    color: #FFFFFF;
+    font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+}
+
+.footer-body {
+    padding: 72px 90px 64px; // outer padding — content spans full 1260px inside
+
+    @media (max-width: 1024px) { padding: 56px 40px 48px; }
+    @media (max-width: 768px)  { padding: 48px 20px 40px; }
+
+    &__inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+    }
+}
+
+// ── Left column: brand + contact info ─────────────────────────────────────────
+
+.footer-logo {
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 32px;
+
+    &__img {
+        display: block;
+        height: auto;
+        max-height: 64px;
+        width: auto;
+    }
+
+    &__text {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp, sans-serif);
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--wp--preset--color--orange-accent, #EB7800);
+        line-height: 1;
+    }
+}
+
+.footer-contact-block {
+    &__heading {
+        font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+        font-size: 14px;
+        font-weight: 600;
+        color: #FFFFFF;
+        margin: 0 0 16px;
+        letter-spacing: 0;
+    }
+
+    &__row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #AAAAAA;
+
+        &:last-child { margin-bottom: 0; }
+    }
+
+    &__icon {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #AAAAAA;
+        width: 16px;
+        height: 16px;
+    }
+
+    &__text {
+        color: #AAAAAA;
+    }
+
+    &__link {
+        color: #AAAAAA;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--wp--preset--color--orange-accent, #EB7800);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--orange-accent, #EB7800);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+    }
+}
+
+// ── Right column: contact form ─────────────────────────────────────────────────
+
+.footer-form-wrap {
+    &__heading {
+        font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+        font-size: 18px;
+        font-weight: 600;
+        color: #FFFFFF;
+        margin: 0 0 20px;
+    }
+}
+
+.footer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    &__row {
+        display: flex;
+        gap: 14px;
+
+        &--two-col {
+            @media (max-width: 480px) {
+                flex-direction: column;
+            }
+
+            .footer-form__field {
+                flex: 1;
+            }
+        }
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__label {
+        font-size: 12px;
+        font-weight: 400;
+        color: #CCCCCC;
+        letter-spacing: 0;
+    }
+
+    &__input {
+        background-color: #2A2A2A;
+        border: 1px solid #3A3A3A;
+        border-radius: 4px;
+        color: #FFFFFF;
+        font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+        font-size: 13px;
+        padding: 10px 12px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease;
+        outline: none;
+
+        &::placeholder {
+            color: #666666;
+        }
+
+        &:focus {
+            border-color: var(--wp--preset--color--orange-accent, #EB7800);
+        }
+    }
+
+    &__textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    // Error state
+    .has-error &__input,
+    &__field.has-error &__input {
+        border-color: #E05252;
+    }
+
+    &__error {
+        font-size: 11px;
+        color: #E05252;
+        margin-top: 2px;
+    }
+
+    &__submit {
+        align-self: flex-start;
+        background-color: var(--wp--preset--color--orange-accent, #EB7800);
+        color: #FFFFFF;
+        font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+        font-size: 13px;
+        font-weight: 400;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+        margin-top: 4px;
+
+        &:hover { opacity: 0.88; }
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--orange-accent, #EB7800);
+            outline-offset: 3px;
+        }
+    }
+
+    &__success {
+        background-color: #1a3a1a;
+        border: 1px solid #2d6a2d;
+        color: #7ec87e;
+        border-radius: 4px;
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+}
+
+// ── Copyright bar ──────────────────────────────────────────────────────────────
+
+.footer-bar {
+    border-top: 1px solid #2E2E2E;
+    padding: 20px 90px;
+
+    @media (max-width: 1024px) { padding: 20px 40px; }
+    @media (max-width: 768px)  { padding: 16px 20px; }
+
+    &__inner {
+        max-width: 1260px;
+        margin: 0 auto;
+    }
+
+    &__copy {
+        font-size: 12px;
+        color: #666666;
+        margin: 0;
+        font-family: var(--wp--preset--font-family--poppins, 'Poppins', sans-serif);
+    }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/car-features",
+  "version": "1.0.0",
+  "title": "Cars – Fleet Features",
+  "category": "ytf",
+  "icon": "shield",
+  "description": "3-column features grid — icon, title and description per card. Used on the cars page.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "default": "HVORFOR VÅR BILPARK"
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Utstyrt for trygg og moderne opplæring"
+    },
+    "features": {
+      "type": "array",
+      "default": [
+        {
+          "id": 1,
+          "iconUrl": "",
+          "iconId": 0,
+          "title": "Doble pedaler",
+          "description": "Alle våre biler er utstyrt med doble pedaler slik at kjørelæreren kan gripe inn hvis nødvendig."
+        },
+        {
+          "id": 2,
+          "iconUrl": "",
+          "iconId": 0,
+          "title": "Vinterdekk hele sesongen",
+          "description": "Vi bytter til vinterdekk i god tid og sørger for trygg kjøring under alle vinterforhold i Lillehammer-området."
+        },
+        {
+          "id": 3,
+          "iconUrl": "",
+          "iconId": 0,
+          "title": "Regelmessig vedlikehold",
+          "description": "Bilene våre gjennomgår jevnlig service og kontroll for å sikre optimal ytelse og sikkerhet til enhver tid."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css"
+}

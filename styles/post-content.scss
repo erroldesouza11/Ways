@@ -1,0 +1,323 @@
+/**
+ * post-content.scss
+ * Styles only core Gutenberg editor blocks inside the post content area.
+ *
+ * Selectors target wp-block-* core classes (wp-block-heading, wp-block-paragraph,
+ * wp-block-list, wp-block-quote, wp-block-button etc.) — NOT bare h2/p/ul tags.
+ * This ensures zero bleed into custom agent-theme/* blocks placed inside the
+ * post content, which use .wp-block-agent-theme-* classes exclusively.
+ *
+ * Design reference: Ways Style Guide + Blog Post Page articleBody — Ways.pen
+ * All colors via theme.json tokens — zero hardcoded hex.
+ */
+
+// ── Content area width constraint ─────────────────────────────────────────────
+// single.html and single-news.html use a .single-post-content-area group with
+// inline padding: 64px 90px. At 1440px that yields 1260px content — matching all
+// other blocks. Cap at 1440px so it never grows wider on ultra-wide screens.
+.single-post-content-area {
+    box-sizing: border-box;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+
+    // Collapse 90px gutters on narrower viewports
+    @media (max-width: 1024px) {
+        padding-left: 48px !important;
+        padding-right: 48px !important;
+    }
+    @media (max-width: 640px) {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+// ── Core block typography ─────────────────────────────────────────────────────
+// Scoped to .wp-block-post-content then specific core block classes.
+// Custom blocks (.wp-block-agent-theme-*) are unaffected.
+
+.wp-block-post-content {
+
+    // ── Headings (wp:heading → .wp-block-heading) ─────────────────────────────
+    // Style Guide display font. articleBody h2 nodes: 28px / -0.42 / 1.2
+    .wp-block-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-weight: 700;
+        color: var(--wp--preset--color--text-dark);
+        margin-top: 40px;
+        margin-bottom: 12px;
+        line-height: 1.2;
+
+        &:first-child { margin-top: 0; }
+    }
+
+    h1.wp-block-heading {
+        font-size: 40px;
+        letter-spacing: -0.6px;
+        line-height: 1.1;
+    }
+
+    // Matches articleBody h2a / h2b: 28px / Bold / -0.42 / 1.2
+    h2.wp-block-heading {
+        font-size: 28px;
+        letter-spacing: -0.42px;
+    }
+
+    h3.wp-block-heading {
+        font-size: 22px;
+        letter-spacing: -0.33px;
+    }
+
+    h4.wp-block-heading {
+        font-size: 18px;
+        letter-spacing: -0.27px;
+        line-height: 1.3;
+    }
+
+    h5.wp-block-heading,
+    h6.wp-block-heading {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: 1.4;
+    }
+
+    // ── Paragraphs (wp:paragraph → .wp-block-paragraph) ──────────────────────
+    // articleBody p nodes: Poppins 16px / 400 / 1.7 — wider leading for prose
+    .wp-block-paragraph {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.7;
+        color: var(--wp--preset--color--text-dark);
+    }
+
+    // ── Lists (wp:list → .wp-block-list) ──────────────────────────────────────
+    // Design listItems: padding-left 24px, gap 12px per item, same 16px/1.7
+    .wp-block-list {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.7;
+        color: var(--wp--preset--color--text-dark);
+        padding-left: 24px;
+
+        // wp:list-item → .wp-block-list-item
+        .wp-block-list-item {
+            margin-bottom: 12px;
+            padding-left: 4px;
+
+            &:last-child { margin-bottom: 0; }
+        }
+    }
+
+    // Nested lists
+    .wp-block-list .wp-block-list {
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    // ── Blockquote (wp:quote → .wp-block-quote) ───────────────────────────────
+    // Design quoteBlock: peach-light bg, 4px orange left border, 24/32 padding,
+    // italic text 16px/1.6, cite 14px/600
+    .wp-block-quote {
+        background: var(--wp--preset--color--peach-light);
+        border-left: 4px solid var(--wp--preset--color--orange-accent);
+        border-radius: 0 4px 4px 0;
+        padding: 24px 32px;
+        margin: 0;
+
+        // The paragraph inside the quote
+        p, .wp-block-paragraph {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: var(--wp--preset--color--text-dark);
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 16px;
+
+            &:last-of-type { margin-bottom: 0; }
+        }
+
+        cite,
+        .wp-block-quote__citation {
+            display: block;
+            font-family: var(--wp--preset--font-family--poppins);
+            font-size: 14px;
+            font-weight: 600;
+            font-style: normal;
+            color: var(--wp--preset--color--text-dark);
+            margin-top: 12px;
+        }
+    }
+
+    // Pullquote (wp:pullquote → .wp-block-pullquote)
+    .wp-block-pullquote {
+        border-top: 3px solid var(--wp--preset--color--orange-accent);
+        border-bottom: 3px solid var(--wp--preset--color--orange-accent);
+        padding: 32px 0;
+        text-align: center;
+
+        blockquote {
+            background: transparent;
+            border-left: none;
+            border-radius: 0;
+            padding: 0;
+
+            p {
+                font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 700;
+                letter-spacing: -0.36px;
+                line-height: 1.2;
+                color: var(--wp--preset--color--text-dark);
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // ── Buttons (wp:button → .wp-block-button) ────────────────────────────────
+    // Design Button/Orange: Poppins 16px / white / orange-accent / 10×24 / r4
+    .wp-block-button .wp-block-button__link {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        padding: 10px 24px;
+        border-radius: 4px;
+        background-color: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white) !important;
+        text-decoration: none;
+        border: 2px solid transparent;
+        // :hover on WP-generated links requires SCSS — not expressible in Tailwind
+        transition: opacity 0.2s ease;
+
+        &:hover,
+        &:focus {
+            opacity: 0.88;
+            color: var(--wp--preset--color--white) !important;
+        }
+    }
+
+    // Outline style
+    .wp-block-button.is-style-outline .wp-block-button__link {
+        background-color: transparent;
+        color: var(--wp--preset--color--text-dark) !important;
+        border-color: var(--wp--preset--color--text-dark);
+
+        &:hover,
+        &:focus {
+            background-color: var(--wp--preset--color--text-dark);
+            color: var(--wp--preset--color--white) !important;
+            opacity: 1;
+        }
+    }
+
+    // ── Links inside paragraphs (wp:paragraph) ────────────────────────────────
+    .wp-block-paragraph a {
+        color: var(--wp--preset--color--orange-accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        transition: opacity 0.15s ease;
+
+        &:hover { opacity: 0.75; }
+    }
+
+    // ── Separator (wp:separator → .wp-block-separator) ───────────────────────
+    .wp-block-separator {
+        border: none;
+        border-top: 1px solid var(--wp--preset--color--grey-light);
+        margin: 8px 0;
+    }
+
+    // ── Table (wp:table → .wp-block-table) ───────────────────────────────────
+    // :nth-child alternating rows cannot be expressed in Tailwind
+    .wp-block-table table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 15px;
+        line-height: 1.5;
+
+        thead th {
+            background: var(--wp--preset--color--near-black);
+            color: var(--wp--preset--color--white);
+            font-weight: 600;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            color: var(--wp--preset--color--text-dark);
+            border-bottom: 1px solid var(--wp--preset--color--grey-light);
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+
+        &.is-style-stripes tbody tr:nth-child(even) td {
+            background: var(--wp--preset--color--off-white);
+        }
+    }
+
+    // ── Image caption (wp:image → .wp-block-image) ───────────────────────────
+    .wp-block-image figcaption {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        color: var(--wp--preset--color--text-gray);
+        text-align: center;
+        margin-top: 8px;
+        font-style: italic;
+    }
+
+    // ── Spacing between core blocks ───────────────────────────────────────────
+    // articleBody gap = 32px. Target core block classes only — custom blocks
+    // manage their own spacing.
+    > .wp-block-heading,
+    > .wp-block-paragraph,
+    > .wp-block-list,
+    > .wp-block-quote,
+    > .wp-block-pullquote,
+    > .wp-block-buttons,
+    > .wp-block-image,
+    > .wp-block-table,
+    > .wp-block-separator {
+        & + * { margin-top: 32px; }
+    }
+
+    // Headings after body copy get a slightly larger gap
+    > .wp-block-paragraph + .wp-block-heading,
+    > .wp-block-list    + .wp-block-heading {
+        margin-top: 40px;
+    }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+// Font-size steps on generated HTML elements — Tailwind md:/lg: cannot target
+// WordPress core block output.
+@media (max-width: 768px) {
+    .wp-block-post-content {
+        h1.wp-block-heading { font-size: 30px; letter-spacing: -0.45px; }
+        h2.wp-block-heading { font-size: 22px; letter-spacing: -0.33px; }
+        h3.wp-block-heading { font-size: 18px; letter-spacing: -0.27px; }
+        h4.wp-block-heading,
+        h5.wp-block-heading,
+        h6.wp-block-heading { font-size: 16px; }
+
+        .wp-block-paragraph,
+        .wp-block-list { font-size: 15px; }
+
+        .wp-block-quote { padding: 20px; }
+
+        .wp-block-pullquote blockquote p { font-size: 20px; }
+    }
+}
+
+@media (max-width: 480px) {
+    .wp-block-post-content {
+        h1.wp-block-heading { font-size: 26px; }
+        h2.wp-block-heading { font-size: 20px; }
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/related-posts",
+  "version": "1.0.0",
+  "title": "Post – Related Posts",
+  "category": "ytf",
+  "icon": "grid-view",
+  "description": "3-column related posts grid shown below a single blog post, pulled by matching category.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": { "html": false },
+  "attributes": {
+    "sectionLabel": { "type": "string", "default": "RELATERTE ARTIKLER" },
+    "sectionTitle": { "type": "string", "default": "Du vil kanskje også like" },
+    "readMoreText":  { "type": "string", "default": "Les mer" }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css",
+  "render":       "file:./render.php"
+}

@@ -1,0 +1,265 @@
+/**
+ * style.scss — news-featured
+ * Figma: Featured Section from News Page
+ * Block-scoped tokens for values not in theme.json.
+ */
+
+.wp-block-agent-theme-news-featured {
+
+    // ─── Block tokens ─────────────────────────────────────────────────────────
+    --nf-tag-bg:      #FFF5EB; // light orange — no theme token
+    --nf-date-color:  #AFAFAF; // light gray date — no theme token
+    --nf-card-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.08);
+
+    // ─── Section wrapper ──────────────────────────────────────────────────────
+    .nf-section {
+        width: 100%;
+        background-color: var(--wp--preset--color--white);
+        padding: 0 90px;
+    }
+
+    .nf-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 96px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+    }
+
+    // ─── Header row ──────────────────────────────────────────────────────────
+    // space-between with align-items:center — Tailwind alone would work but
+    // the section title font/size requires SCSS targeting
+    .nf-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nf-section-title {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.54px;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    .nf-view-all {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 8px 20px;
+        background-color: var(--wp--preset--color--text-dark);
+        color: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.4;
+        border-radius: 4px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+
+        &:hover { opacity: 0.85; }
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--orange-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    // ─── Featured card ────────────────────────────────────────────────────────
+    // height:420px two-column flex — Tailwind arbitrary values can express this
+    // but ::after stretched-link and image object-fit require SCSS
+    .nf-card {
+        display: flex;
+        height: 420px;
+        box-shadow: var(--nf-card-shadow);
+        text-decoration: none;
+        transition: box-shadow 0.2s ease;
+        overflow: hidden;
+
+        &:hover {
+            box-shadow: 0 4px 28px 0 rgba(0, 0, 0, 0.14);
+            .nf-card-heading { color: var(--wp--preset--color--orange-accent); }
+        }
+    }
+
+    // ─── Left: image ─────────────────────────────────────────────────────────
+    .nf-card-image {
+        width: 560px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background-color: var(--wp--preset--color--off-white);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    .nf-card:hover .nf-card-image img {
+        transform: scale(1.03);
+    }
+
+    .nf-card-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: var(--wp--preset--color--off-white);
+    }
+
+    // ─── Right: body ─────────────────────────────────────────────────────────
+    .nf-card-body {
+        flex: 1;
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background-color: var(--wp--preset--color--white);
+    }
+
+    // ─── Meta row: tag pill + date ────────────────────────────────────────────
+    .nf-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nf-tag {
+        background-color: var(--nf-tag-bg);
+        color: var(--wp--preset--color--orange-accent);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        padding: 4px 12px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+    .nf-date {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--nf-date-color);
+        white-space: nowrap;
+    }
+
+    // ─── Heading ─────────────────────────────────────────────────────────────
+    .nf-card-heading {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+        transition: color 0.2s ease;
+
+        // 3-line clamp
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    // ─── Excerpt ─────────────────────────────────────────────────────────────
+    .nf-card-excerpt {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+        flex: 1;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    // ─── CTA pill ─────────────────────────────────────────────────────────────
+    .nf-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 8px 20px;
+        background-color: var(--wp--preset--color--orange-accent);
+        color: var(--wp--preset--color--white);
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        font-weight: 400;
+        border-radius: 4px;
+        white-space: nowrap;
+        width: fit-content;
+        transition: opacity 0.2s ease;
+    }
+
+    .nf-card:hover .nf-cta-btn { opacity: 0.9; }
+
+    .nf-no-post {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 14px;
+        color: var(--wp--preset--color--text-gray);
+        margin: 0;
+    }
+
+    // ─── Editor preview ──────────────────────────────────────────────────────
+    .nf-editor-preview {
+        padding: 32px;
+        background-color: var(--wp--preset--color--off-white);
+        border: 2px dashed var(--wp--preset--color--grey-light);
+        border-radius: 4px;
+    }
+
+    .nf-editor-label {
+        font-family: var(--wp--preset--font-family--poppins);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--wp--preset--color--orange-accent);
+        margin: 0 0 8px;
+    }
+
+    .nf-editor-post {
+        font-family: var(--wp--preset--font-family--abc-maxi-sharp);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--wp--preset--color--text-dark);
+        margin: 0;
+    }
+
+    // ─── Responsive ──────────────────────────────────────────────────────────
+    @media (max-width: 1200px) {
+        .nf-section { padding: 0 40px; }
+        .nf-inner   { padding: 72px 0; }
+        .nf-card-image { width: 400px; }
+    }
+
+    @media (max-width: 1024px) {
+        .nf-card {
+            flex-direction: column;
+            height: auto;
+        }
+        .nf-card-image {
+            width: 100%;
+            height: 280px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nf-section { padding: 0 20px; }
+        .nf-inner   { padding: 48px 0; gap: 32px; }
+        .nf-section-title { font-size: 28px; }
+        .nf-card-body { padding: 24px; }
+        .nf-card-heading { font-size: 22px; }
+        .nf-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+}

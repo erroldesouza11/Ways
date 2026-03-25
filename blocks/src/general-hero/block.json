@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/general-hero",
+  "version": "1.0.0",
+  "title": "General Hero",
+  "category": "ytf",
+  "icon": "cover-image",
+  "description": "Full-width page hero. Defaults to page title, excerpt and featured image — all fields are individually overridable.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "eyebrow":            { "type": "string", "default": "WAYS TRAFIKKSKOLE" },
+    "title":              { "type": "string", "default": "" },
+    "excerpt":            { "type": "string", "default": "" },
+    "backgroundImage":    { "type": "string", "default": "" },
+    "backgroundImageId":  { "type": "number", "default": 0 },
+    "backgroundImageAlt": { "type": "string", "default": "" }
+  },
+  "render":       "file:./render.php",
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css"
+}

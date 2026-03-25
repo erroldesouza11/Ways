@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-theme/features-lite",
+  "version": "1.0.0",
+  "title": "Prices – Features Lite",
+  "category": "ytf",
+  "icon": "info",
+  "description": "3-column note/info cards with icon, title and description. Peach-light background.",
+  "textdomain": "agent-theme",
+  "example": {},
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "features": {
+      "type": "array",
+      "default": [
+        { "id": 1, "icon": "percent", "title": "Studentrabatt",      "description": "Alle studenter får 5 % rabatt på kjøretimer. Vis gyldig studentbevis ved bestilling." },
+        { "id": 2, "icon": "users",   "title": "LFH-09-medlemmer",   "description": "Medlemmer av LFH-09 får spesialrabatter på kurs og kjøretimer. Kontakt oss for detaljer." },
+        { "id": 3, "icon": "info",    "title": "Godt å vite",        "description": "Avgifter til Statens vegvesen (teoriprøve, førerprøve) er ikke inkludert i våre priser." }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./index.css",
+  "style":        "file:./style-index.css"
+}
