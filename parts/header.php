@@ -24,7 +24,7 @@ $menu_slug = $opts['menu_location'] ?? '';
     <div class="header-ribbon" role="complementary" aria-label="<?php esc_attr_e( 'Site notices', 'agent-theme' ); ?>" data-ribbon>
 
         <!-- Desktop: 3-column static layout -->
-        <div class="header-ribbon__inner header-ribbon__inner--desktop">
+        <div class="header-ribbon__inner header-ribbon__inner--desktop test-deploy">
             <?php
             $slots = [ 'left', 'center', 'right' ];
             foreach ( $slots as $i => $slot ) :
